@@ -49,7 +49,7 @@ Levelynk Ecosystem:
 - [x] Project setup & `.agent` structure
 - [x] ROADMAP.md & ACTION_ITEMS.md created
 - [x] Theme skeleton (`style.css`, `functions.php`, base templates)
-- [ ] Build pipeline (Webpack, Babel, SCSS compilation)
+- [x] Build pipeline (Webpack, Babel, SCSS compilation)
 - [ ] **WordPress Abilities API integration** 🆕
   - Install via Composer
   - Set up ability registration system

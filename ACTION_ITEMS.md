@@ -32,18 +32,18 @@
 ---
 
 ### 2. Build System Configuration
-- [ ] Initialize `package.json` with dependencies
-- [ ] Configure Webpack (`webpack.config.js`)
+- [x] Initialize `package.json` with dependencies
+- [x] Configure Webpack (`webpack.config.js`)
   - Entry points: `src/index.js`, `src/admin.js`
   - Output: `assets/js/app.bundle.js`, `assets/js/admin.bundle.js`
   - SCSS loader configuration
-- [ ] Configure Babel (`babel.config.js`)
+- [x] Configure Babel (`babel.config.js`)
   - React preset
   - ES6+ support
-- [ ] Set up SCSS compilation
+- [x] Set up SCSS compilation
   - BEM naming convention
   - Variables from `theme.json`
-- [ ] Create npm scripts:
+- [x] Create npm scripts:
   - `npm run dev` (watch mode)
   - `npm run build` (production)
   - `npm run lint:js`
