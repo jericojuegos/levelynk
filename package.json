@@ -1,0 +1,31 @@
+{
+  "name": "levelynk-theme",
+  "version": "1.0.0",
+  "description": "Premium AI-powered WordPress theme for BuddyPress",
+  "author": "Levelynk Team",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "packages-update": "wp-scripts packages-update",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@wordpress/api-fetch": "^6.45.0",
+    "@wordpress/element": "^5.35.0",
+    "@wordpress/i18n": "^4.45.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^26.16.0",
+    "sass": "^1.69.5"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11"
+  ]
+}

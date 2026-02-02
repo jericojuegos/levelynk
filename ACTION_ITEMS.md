@@ -1,0 +1,498 @@
+# Action Items - Levelynk Ecosystem
+
+> **Current Phase:** Phase 1 - Theme MVP (All-in-One)  
+> **Strategy:** Build all features in theme first, extract to plugin in Phase 2  
+> **Sprint:** Infrastructure Setup  
+> **Last Updated:** 2026-02-03
+
+---
+
+## 📌 **Hybrid Approach Context**
+
+**Phase 1 (Months 1-4):** Build everything in the theme for rapid MVP
+**Phase 2 (Months 5-8):** Extract business logic to companion plugin
+**Phase 3 (Months 9-11):** Expand plugin ecosystem and marketplace presence
+
+---
+
+## 🔥 Immediate Actions (This Week)
+
+### 1. Theme Core Setup
+- [x] Create `style.css` with theme header
+- [x] Create `functions.php` with autoloader
+- [x] Set up directory structure (`includes/`, `src/`, `assets/`, `template-parts/`)
+- [x] Create basic templates (`index.php`, `header.php`, `footer.php`, `sidebar.php`)
+- [x] Add `screenshot.png` (1200x900px)
+- [x] Create `README.md` for theme
+
+**Owner:** Developer  
+**Priority:** P0  
+**Estimated Time:** 4-6 hours
+
+---
+
+### 2. Build System Configuration
+- [ ] Initialize `package.json` with dependencies
+- [ ] Configure Webpack (`webpack.config.js`)
+  - Entry points: `src/index.js`, `src/admin.js`
+  - Output: `assets/js/app.bundle.js`, `assets/js/admin.bundle.js`
+  - SCSS loader configuration
+- [ ] Configure Babel (`babel.config.js`)
+  - React preset
+  - ES6+ support
+- [ ] Set up SCSS compilation
+  - BEM naming convention
+  - Variables from `theme.json`
+- [ ] Create npm scripts:
+  - `npm run dev` (watch mode)
+  - `npm run build` (production)
+  - `npm run lint:js`
+  - `npm run lint:css`
+
+**Owner:** Developer  
+**Priority:** P0  
+**Estimated Time:** 6-8 hours
+
+---
+
+### 3. AI Engine Abstraction
+- [ ] Create `includes/core/class-ai-engine.php`
+- [ ] Implement `AI_Service_Interface`
+  - `moderate_content()`
+  - `generate_text()`
+  - `analyze_sentiment()`
+  - `transcribe_audio()`
+  - `generate_image()`
+- [ ] Create provider adapters:
+  - `class-openai-adapter.php`
+  - `class-anthropic-adapter.php`
+  - `class-google-adapter.php`
+- [ ] Implement API key encryption
+- [ ] Add rate limiting system
+- [ ] Create response caching layer
+
+**Owner:** Developer  
+**Priority:** P0  
+**Estimated Time:** 8-10 hours
+
+---
+
+### 3.5 WordPress Abilities API Setup 🆕
+- [ ] Install Abilities API via Composer
+  ```bash
+  composer require wordpress/abilities-api
+  ```
+- [ ] Create ability registration system
+  - `includes/core/class-ability-registry.php`
+  - Hook into `wp_abilities_api_init`
+- [ ] Define ability categories
+  - `ai` - AI-powered features
+  - `content` - Content operations
+  - `social` - BuddyPress integrations
+- [ ] Create base ability class
+  - Standard permission checks
+  - Schema validation helpers
+  - Error handling
+- [ ] Test ability registration via WP-CLI
+  ```bash
+  wp shell
+  wp> wp_get_abilities()
+  ```
+
+**Owner:** Developer  
+**Priority:** P0  
+**Estimated Time:** 4-6 hours
+
+---
+
+## 📋 This Sprint (Next 2 Weeks)
+
+### 4. BuddyPress Integration
+- [ ] Create `includes/integrations/class-buddypress.php`
+- [ ] Hook into BuddyPress initialization
+- [ ] Override templates in `buddypress/` directory
+  - `activity/` templates
+  - `members/` templates
+  - `groups/` templates
+- [ ] Register custom activity types
+- [ ] Add AI hooks to activity stream
+- [ ] Test with BuddyPress 12.0+
+
+**Owner:** Developer  
+**Priority:** P0  
+**Estimated Time:** 12-16 hours
+
+---
+
+### 5. AI Layout Generator (Phase 1 Feature)
+- [ ] Create `includes/features/layout-generator/`
+- [ ] **Register as WordPress Ability** 🆕
+  ```php
+  wp_register_ability( 'levelynk/generate-layout', [...] )
+  wp_register_ability( 'levelynk/validate-blocks', [...] )
+  ```
+- [ ] Implement `class-layout-generator.php`
+  - Prompt processing
+  - AI API integration
+  - Response validation
+- [ ] Implement `class-block-mapper.php`
+  - JSON → Block structure conversion
+  - theme.json integration
+  - Allowed blocks whitelist
+- [ ] Implement `class-pattern-validator.php`
+  - Schema validation
+  - Security checks
+  - Attribute sanitization
+- [ ] Create React UI: `src/components/LayoutGenerator/`
+  - Prompt input interface
+  - Block preview
+  - Insert to editor functionality
+  - **Use Abilities REST API** 🆕
+- [ ] Add to block editor sidebar
+
+**Owner:** Developer  
+**Priority:** P0 (MVP Feature)  
+**Estimated Time:** 18-22 hours (updated for Abilities API)
+
+---
+
+### 6. Smart Demo Content Generator
+- [ ] Create `includes/features/demo-content/`
+- [ ] Implement `class-demo-generator.php`
+  - Site type detection wizard
+  - AI content generation
+  - Page/menu creation
+- [ ] Implement `class-content-templates.php`
+  - Template definitions for each site type
+  - Prompt engineering
+- [ ] Create activation wizard UI
+- [ ] Add theme customizer integration
+- [ ] Test with multiple site types:
+  - Church
+  - Agency
+  - School
+  - Social Network
+
+**Owner:** Developer  
+**Priority:** P0 (MVP Feature)  
+**Estimated Time:** 12-16 hours
+
+---
+
+## 🎯 Next Sprint (Weeks 3-4)
+
+### 7. AI Copy Rewriter
+- [ ] Create `includes/features/copy-rewriter/`
+- [ ] Implement `class-copy-rewriter.php`
+- [ ] Implement `class-tone-analyzer.php`
+- [ ] Create React component: `src/components/CopyRewriter/`
+- [ ] Integrate with block inspector
+- [ ] Add tone options:
+  - Make clearer
+  - More professional
+  - Shorter
+  - More persuasive
+- [ ] Register REST endpoint: `/wp-json/levelynk/v1/copy/rewrite`
+
+**Owner:** Developer  
+**Priority:** P0 (MVP Feature)  
+**Estimated Time:** 10-12 hours
+
+---
+
+### 8. Content Moderation System
+- [ ] Create `includes/features/content-moderation/`
+- [ ] Implement `class-content-moderator.php`
+  - Toxic content detection
+  - NSFW image filtering
+  - Spam detection
+- [ ] Implement `class-moderation-queue.php`
+  - Admin queue interface
+  - Auto-actions (flag/hold/delete)
+  - Manual review workflow
+- [ ] Create database tables
+- [ ] Hook into BuddyPress activity posting
+- [ ] Create admin dashboard UI
+- [ ] Add email notifications for moderators
+
+**Owner:** Developer  
+**Priority:** P1  
+**Estimated Time:** 16-20 hours
+
+---
+
+### 9. Testing Infrastructure
+- [ ] Set up PHPUnit
+  - Create `tests/bootstrap.php`
+  - Configure `phpunit.xml`
+  - Write sample unit tests
+- [ ] Set up Jest for React
+  - Configure `jest.config.js`
+  - Write component tests
+- [ ] Set up E2E testing (optional)
+  - Playwright or Cypress
+- [ ] Create CI/CD pipeline (GitHub Actions)
+  - Automated testing
+  - Code linting
+  - Build verification
+
+**Owner:** Developer  
+**Priority:** P1  
+**Estimated Time:** 8-12 hours
+
+---
+
+## 📅 Month 2 Goals
+
+### 10. Writing Assistant
+- [ ] Create feature module
+- [ ] Grammar/spelling check integration
+- [ ] Hashtag suggestion system
+- [ ] Tone analysis
+- [ ] Real-time suggestions UI
+
+**Estimated Time:** 12-16 hours
+
+---
+
+### 11. Smart Chatbot (Basic)
+- [ ] Create chatbot module
+- [ ] FAQ response system
+- [ ] Feature discovery
+- [ ] User onboarding flow
+- [ ] Floating chat widget UI
+
+**Estimated Time:** 16-20 hours
+
+---
+
+### 12. Theme Customizer
+- [ ] AI settings panel
+  - Enable/disable features
+  - API provider selection
+  - Moderation thresholds
+- [ ] Design options
+  - Color schemes
+  - Typography
+  - Layout options
+- [ ] Social features settings
+  - Activity feed
+  - Profile options
+  - Group settings
+
+**Estimated Time:** 10-14 hours
+
+---
+
+## 🔄 Phase 2: Plugin Extraction (Months 5-8)
+
+### 13. Create Levelynk AI Core Plugin
+- [ ] Initialize plugin repository structure
+- [ ] Create plugin header and main file
+- [ ] Set up plugin architecture (`includes/`, `admin/`, `assets/`)
+- [ ] Create plugin activation/deactivation hooks
+- [ ] Set up database schema
+- [ ] Create uninstall cleanup
+
+**Priority:** P0 (Phase 2) | **Estimated Time:** 8-10 hours
+
+---
+
+### 14. Extract AI Engine to Plugin
+- [ ] Move AI engine core to plugin
+- [ ] Move AI service adapters
+- [ ] Create plugin API for theme
+- [ ] Update theme to use plugin API
+- [ ] Add fallback when plugin inactive
+
+**Priority:** P0 (Phase 2) | **Estimated Time:** 10-12 hours
+
+---
+
+### 15. Extract Content Moderation
+- [ ] Move moderation classes to plugin
+- [ ] Migrate database tables
+- [ ] Create plugin REST endpoints
+- [ ] Update theme UI components
+- [ ] Data migration for existing users
+
+**Priority:** P0 (Phase 2) | **Estimated Time:** 12-16 hours
+
+---
+
+### 16. Extract User Profiling & Recommendations
+- [ ] Move profiling/recommendation to plugin
+- [ ] Create persistent data storage
+- [ ] Plugin API for theme access
+- [ ] Update theme components
+
+**Priority:** P1 (Phase 2) | **Estimated Time:** 14-18 hours
+
+---
+
+### 17. Plugin Admin Dashboard
+- [ ] Settings panel (AI provider, API keys, toggles)
+- [ ] Analytics dashboard (usage, costs, performance)
+- [ ] User management (quotas, reports)
+
+**Priority:** P1 (Phase 2) | **Estimated Time:** 16-20 hours
+
+---
+
+## 🚀 Phase 3: Ecosystem Expansion (Months 9-11)
+
+### 18. Advanced AI Features (Plugin)
+- [ ] Advanced Image AI
+- [ ] Sentiment Analysis
+- [ ] Voice/Video AI
+
+**Priority:** P2 (Phase 3) | **Estimated Time:** 20-24 hours
+
+---
+
+### 19. Premium Features & Marketplace
+- [ ] Premium tier features
+- [ ] License management
+- [ ] WordPress.org submission (theme + plugin)
+- [ ] ThemeForest listing
+
+**Priority:** P1 (Phase 3) | **Estimated Time:** 20-24 hours
+
+---
+
+## 🔍 Quality Assurance Checklist
+
+### Before Each Feature Release
+- [ ] Code follows WordPress Coding Standards (WPCS)
+- [ ] All functions have PHPDoc comments
+- [ ] Unit tests written and passing
+- [ ] Responsive on mobile/tablet/desktop
+- [ ] Accessible (WCAG 2.1 AA)
+- [ ] Security reviewed (nonces, sanitization, escaping)
+- [ ] Performance benchmarks met
+- [ ] User documentation written
+- [ ] No console errors or PHP warnings
+- [ ] Tested with BuddyPress latest version
+
+---
+
+## 🚨 Blockers & Risks
+
+### Current Blockers
+- None identified
+
+### Potential Risks
+1. **AI API Costs:** Monitor usage closely, implement aggressive caching
+   - **Mitigation:** Set up cost alerts, implement per-user quotas
+   
+2. **BuddyPress Compatibility:** Version updates may break integration
+   - **Mitigation:** Test with multiple BP versions, maintain compatibility layer
+   
+3. **Performance:** AI features may slow down site
+   - **Mitigation:** Async processing, caching, lazy loading
+   
+4. **Security:** AI outputs could be malicious
+   - **Mitigation:** Strict validation, output sanitization, rate limiting
+
+---
+
+## 📞 Support & Resources
+
+### Documentation
+- [WordPress Theme Handbook](https://developer.wordpress.org/themes/)
+- [BuddyPress Codex](https://codex.buddypress.org/)
+- [React Documentation](https://react.dev/)
+- [OpenAI API Docs](https://platform.openai.com/docs)
+
+### Tools
+- **Code Quality:** PHPCS, ESLint, Stylelint
+- **Testing:** PHPUnit, Jest, Theme Check
+- **Build:** Webpack, Babel, PostCSS
+- **Version Control:** Git, GitHub
+
+---
+
+## 🎯 Definition of Done
+
+A task is considered complete when:
+1. ✅ Code is written and committed
+2. ✅ Tests are written and passing
+3. ✅ Documentation is updated
+4. ✅ Code review completed
+5. ✅ QA checklist passed
+6. ✅ Deployed to staging
+7. ✅ Stakeholder approval received
+
+---
+
+## 📊 Progress Tracking
+
+### **Phase 1: Theme MVP (Months 1-4)**
+
+#### Week 1 (Current)
+- [x] `.agent` structure created
+- [x] ROADMAP.md created
+- [x] ACTION_ITEMS.md created
+- [ ] Theme core setup (Not Started)
+- [ ] Build system configuration (Not Started)
+- [ ] AI engine abstraction (Not Started)
+
+#### Weeks 2-4
+- [ ] BuddyPress integration
+- [ ] AI Layout Generator ⭐
+- [ ] Smart Demo Content Generator ⭐
+- [ ] AI Copy Rewriter ⭐
+
+#### Months 2-3
+- [ ] Content Moderation
+- [ ] Writing Assistant
+- [ ] Smart Chatbot
+- [ ] Theme Customizer
+
+#### Month 4
+- [ ] Polish & optimization
+- [ ] Testing & QA
+- [ ] Documentation
+- [ ] Beta launch
+
+---
+
+### **Phase 2: Plugin Extraction (Months 5-8)**
+
+#### Month 5
+- [ ] Create plugin repository
+- [ ] Extract AI Engine
+- [ ] Extract Content Moderation
+
+#### Month 6
+- [ ] Extract Recommendations
+- [ ] Extract Notifications
+- [ ] Theme-Plugin integration
+
+#### Month 7-8
+- [ ] Plugin admin dashboard
+- [ ] Testing & optimization
+- [ ] Documentation
+- [ ] Public release
+
+---
+
+### **Phase 3: Ecosystem (Months 9-11)**
+
+#### Month 9
+- [ ] Advanced AI features
+
+#### Month 10
+- [ ] Premium features
+
+#### Month 11
+- [ ] Marketplace submission
+- [ ] Multi-theme support
+
+---
+
+**Next Review:** End of Week 1  
+**Current Sprint Goal:** Complete infrastructure setup (Theme Core, Build System, AI Engine)  
+**Phase 1 Target:** Beta launch by Month 4  
+**Phase 2 Target:** Plugin extraction by Month 8  
+**Phase 3 Target:** Marketplace presence by Month 11
