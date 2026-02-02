@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Project Management & Reporting Rules
 
 ## 1. Task Updating
@@ -12,11 +16,15 @@
     - `[x] Backend Logic`
     - `[ ] Frontend UI`
 
-## 3. Transparency
-- When notifying the user, clearly list:
-  - ✅ **Completed:** (What actually works now)
-  - 🚧 **Pending:** (What is started but unfinished)
-  - ⏳ **Deferred:** (What was intentionally skipped)
+## 3. Verification Requirement
+- A task is considered **complete** only when:
+  - The implementation exists.
+  - The expected behavior is verified (manual test, WP-CLI, automated test if available, or a documented check).
+- If verification is pending, the task MUST remain unchecked `[ ]`.
+- Verification evidence must be recorded in `ACTION_ITEMS.md` or the task’s designated artifact and include:
+  - What was tested
+  - How it was verified
+  - Any limitations or assumptions
 
 ## 4. Refinement & Forwarding
 - **Never** leave a "Draft" or "Pending" task indefinitely in a completed section.
@@ -25,3 +33,10 @@
   2.  **Move the Task:** Cut and paste the task to the new section.
   3.  **Leave a Link:** In the original location, mark it as `[->]` and write `(Moved to [New Section Name])`.
   - *Example:* `[->] Create Wizard UI (Moved to Sprint 2)`
+
+## 5. Scope & Blockers
+- **Blocked Tasks:** If a task cannot proceed due to external factors:
+  - Mark it as `[!]` and add `(Blocked: reason)`.
+  - Example: `[!] Integrate Payment API (Blocked: waiting for API credentials)`
+- **Scope Control:** Do NOT expand a task beyond its original definition.
+  - If additional work is discovered, create a **NEW** task.
