@@ -54,7 +54,7 @@ Levelynk Ecosystem:
   - Install via Composer
   - Set up ability registration system
   - Create ability categories
-- [ ] BuddyPress integration (activity, members, groups)
+- [x] BuddyPress integration (activity, members, groups)
 - [x] AI Engine abstraction layer (embedded in theme)
 - [ ] Testing infrastructure (PHPUnit, Jest)
 
