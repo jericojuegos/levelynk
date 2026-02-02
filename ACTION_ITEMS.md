@@ -158,6 +158,10 @@
 
 ### 6. Smart Demo Content Generator
 - [ ] Create `includes/features/demo-content/`
+- [ ] **Register as WordPress Ability** 🆕
+  ```php
+  wp_register_ability( 'levelynk/generate-demo-content', [...] )
+  ```
 - [ ] Implement `class-demo-generator.php`
   - Site type detection wizard
   - AI content generation

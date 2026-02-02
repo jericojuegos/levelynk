@@ -73,6 +73,9 @@ class Levelynk_Theme {
         // Load Features (Phase 1)
         require_once LEVELYNK_DIR . '/includes/features/layout-generator/class-layout-generator-ability.php';
         new Levelynk_Layout_Generator_Ability();
+        
+        require_once LEVELYNK_DIR . '/includes/features/demo-content/class-demo-content-ability.php';
+        new Levelynk_Demo_Content_Ability();
     }
 
     /**
