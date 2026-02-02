@@ -56,7 +56,8 @@ class Levelynk_Theme {
      * Load core dependencies.
      */
     private function load_dependencies() {
-        // Will load AI engine, integrations, etc. here later.
+        // Load AI Engine
+        require_once LEVELYNK_DIR . '/includes/core/class-ai-engine.php';
         
         // Load Abilities API integration if Plugin active or just check for class existence to avoid fatal errors
         // Note: For Phase 1 we will require the library via Composer so it will be autoloaded there, 
