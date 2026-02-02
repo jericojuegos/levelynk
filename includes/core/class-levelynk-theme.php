@@ -69,6 +69,10 @@ class Levelynk_Theme {
         // Load Integrations
         require_once LEVELYNK_DIR . '/includes/integrations/class-buddypress-integration.php';
         Levelynk_BuddyPress_Integration::get_instance();
+
+        // Load Features (Phase 1)
+        require_once LEVELYNK_DIR . '/includes/features/layout-generator/class-layout-generator-ability.php';
+        new Levelynk_Layout_Generator_Ability();
     }
 
     /**

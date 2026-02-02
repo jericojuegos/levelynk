@@ -125,21 +125,21 @@
 ---
 
 ### 5. AI Layout Generator (Phase 1 Feature)
-- [ ] Create `includes/features/layout-generator/`
-- [ ] **Register as WordPress Ability** 🆕
+- [x] Create `includes/features/layout-generator/`
+- [x] **Register as WordPress Ability** 🆕
   ```php
   wp_register_ability( 'levelynk/generate-layout', [...] )
   wp_register_ability( 'levelynk/validate-blocks', [...] )
   ```
-- [ ] Implement `class-layout-generator.php`
+- [x] Implement `class-layout-generator.php`
   - Prompt processing
   - AI API integration
   - Response validation
-- [ ] Implement `class-block-mapper.php`
+- [x] Implement `class-block-mapper.php`
   - JSON → Block structure conversion
   - theme.json integration
   - Allowed blocks whitelist
-- [ ] Implement `class-pattern-validator.php`
+- [ ] Implement `class-pattern-validator.php` (Deferred for now)
   - Schema validation
   - Security checks
   - Attribute sanitization
