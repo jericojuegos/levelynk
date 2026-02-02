@@ -36,6 +36,15 @@ interface Levelynk_AI_Service_Interface {
     public function generate_image( $prompt, $options = array() );
 
     /**
+     * Generate an embedding vector for text.
+     *
+     * @param string $text    The input text.
+     * @param array  $options Optional parameters.
+     * @return array|WP_Error Vector array or error.
+     */
+    public function generate_embedding( $text, $options = array() );
+
+    /**
      * Get the service name.
      *
      * @return string

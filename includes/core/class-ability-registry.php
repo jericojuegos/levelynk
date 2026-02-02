@@ -37,7 +37,7 @@ class Levelynk_Ability_Registry {
      * Constructor.
      */
     private function __construct() {
-        add_action( 'wp_abilities_api_init', array( $this, 'init_api' ) );
+        add_action( 'wp_abilities_api_categories_init', array( $this, 'init_api' ) );
     }
 
     /**

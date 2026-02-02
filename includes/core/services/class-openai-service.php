@@ -109,6 +109,30 @@ class Levelynk_Open_AI_Service implements Levelynk_AI_Service_Interface {
     }
 
     /**
+     * Generate embedding.
+     *
+     * @param string $text    Input text.
+     * @param array  $options Options.
+     * @return array|WP_Error Vector.
+     */
+    public function generate_embedding( $text, $options = array() ) {
+        $endpoint = '/embeddings';
+        
+        $body = array(
+            'input' => $text,
+            'model' => isset( $options['model'] ) ? $options['model'] : 'text-embedding-3-small',
+        );
+
+        $response = $this->request( $endpoint, $body );
+
+        if ( is_wp_error( $response ) ) {
+            return $response;
+        }
+
+        return isset( $response['data'][0]['embedding'] ) ? $response['data'][0]['embedding'] : new WP_Error( 'ai_error', 'No embedding generated' );
+    }
+
+    /**
      * Make API Request.
      *
      * @param string $endpoint API Endpoint.

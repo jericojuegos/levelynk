@@ -79,6 +79,13 @@ class Levelynk_Theme {
         
         require_once LEVELYNK_DIR . '/includes/features/copy-rewriter/class-copy-rewriter-ability.php';
         new Levelynk_Copy_Rewriter_Ability();
+        
+        // Semantic Search
+        require_once LEVELYNK_DIR . '/includes/features/semantic-search/class-index-content-ability.php';
+        new Levelynk_Index_Content_Ability();
+        
+        require_once LEVELYNK_DIR . '/includes/features/semantic-search/class-semantic-search-ability.php';
+        new Levelynk_Semantic_Search_Ability();
     }
 
     /**

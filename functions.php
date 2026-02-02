@@ -14,6 +14,10 @@ define( 'LEVELYNK_VERSION', '1.0.0' );
 define( 'LEVELYNK_DIR', get_template_directory() );
 define( 'LEVELYNK_URI', get_template_directory_uri() );
 
+if ( file_exists( LEVELYNK_DIR . '/vendor/autoload.php' ) ) {
+    require_once LEVELYNK_DIR . '/vendor/autoload.php';
+}
+
 /**
  * Main Theme Class
  * 
