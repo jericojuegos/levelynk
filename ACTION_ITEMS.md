@@ -157,20 +157,20 @@
 ---
 
 ### 6. Smart Demo Content Generator
-- [ ] Create `includes/features/demo-content/`
-- [ ] **Register as WordPress Ability** 🆕
+- [x] Create `includes/features/demo-content/`
+- [x] **Register as WordPress Ability** 🆕
   ```php
   wp_register_ability( 'levelynk/generate-demo-content', [...] )
   ```
-- [ ] Implement `class-demo-generator.php`
-  - Site type detection wizard
-  - AI content generation
-  - Page/menu creation
-- [ ] Implement `class-content-templates.php`
+- [x] Implement `class-demo-generator.php`
+  - [x] Site type detection wizard (Logic only)
+  - [x] AI content generation
+  - [x] Page/menu creation
+- [ ] Implement `class-content-templates.php` (Refactor needed)
   - Template definitions for each site type
   - Prompt engineering
-- [ ] Create activation wizard UI
-- [ ] Add theme customizer integration
+- [ ] Create activation wizard UI (Deferred to UI Sprint)
+- [ ] Add theme customizer integration (Deferred)
 - [ ] Test with multiple site types:
   - Church
   - Agency
