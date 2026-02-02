@@ -186,6 +186,18 @@
 ## 🎯 Next Sprint (Weeks 3-4)
 
 ### 7. AI Copy Rewriter
+- [x] Create `includes/features/copy-rewriter/`
+- [x] **Register as WordPress Ability** 🆕
+  ```php
+  wp_register_ability( 'levelynk/rewrite-text', [...] )
+  ```
+- [x] Implement `class-copy-rewriter.php`
+  - [x] Tone analysis
+  - [x] Rewrite logic
+  - [x] Grammar check
+- [ ] Implement UI Components (Deferred to UI Sprint)
+  - Block Toolbar integration
+  - Real-time suggestions
 - [ ] Create `includes/features/copy-rewriter/`
 - [ ] Implement `class-copy-rewriter.php`
 - [ ] Implement `class-tone-analyzer.php`

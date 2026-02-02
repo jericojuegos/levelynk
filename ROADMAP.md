@@ -69,10 +69,10 @@ Levelynk Ecosystem:
   - Context-aware content
   - Auto page/menu creation
   - **Register as Ability** 🆕
-- [ ] **AI Copy Rewriter** ⭐
-  - Block inspector integration
-  - Tone adjustment UI
-  - Real-time suggestions
+- [x] **AI Copy Rewriter** ⭐
+  - Context-aware rewriting (Backend)
+  - Tone adjustment (Backend)
+  - Block toolbar integration (Deferred)
   - **Register as Ability** 🆕
 
 #### Month 3: Social & Moderation

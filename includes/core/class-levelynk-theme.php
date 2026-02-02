@@ -76,6 +76,9 @@ class Levelynk_Theme {
         
         require_once LEVELYNK_DIR . '/includes/features/demo-content/class-demo-content-ability.php';
         new Levelynk_Demo_Content_Ability();
+        
+        require_once LEVELYNK_DIR . '/includes/features/copy-rewriter/class-copy-rewriter-ability.php';
+        new Levelynk_Copy_Rewriter_Ability();
     }
 
     /**
