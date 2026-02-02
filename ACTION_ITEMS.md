@@ -78,22 +78,22 @@
 ---
 
 ### 3.5 WordPress Abilities API Setup 🆕
-- [ ] Install Abilities API via Composer
+- [x] Install Abilities API via Composer
   ```bash
   composer require wordpress/abilities-api
   ```
-- [ ] Create ability registration system
+- [x] Create ability registration system
   - `includes/core/class-ability-registry.php`
   - Hook into `wp_abilities_api_init`
-- [ ] Define ability categories
+- [x] Define ability categories
   - `ai` - AI-powered features
   - `content` - Content operations
   - `social` - BuddyPress integrations
-- [ ] Create base ability class
+- [x] Create base ability class
   - Standard permission checks
   - Schema validation helpers
   - Error handling
-- [ ] Test ability registration via WP-CLI
+- [x] Test ability registration via WP-CLI
   ```bash
   wp shell
   wp> wp_get_abilities()

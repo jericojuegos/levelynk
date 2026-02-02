@@ -50,7 +50,7 @@ Levelynk Ecosystem:
 - [x] ROADMAP.md & ACTION_ITEMS.md created
 - [x] Theme skeleton (`style.css`, `functions.php`, base templates)
 - [x] Build pipeline (Webpack, Babel, SCSS compilation)
-- [ ] **WordPress Abilities API integration** 🆕
+- [x] **WordPress Abilities API integration** 🆕
   - Install via Composer
   - Set up ability registration system
   - Create ability categories

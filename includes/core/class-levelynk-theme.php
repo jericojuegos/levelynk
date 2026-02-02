@@ -59,9 +59,12 @@ class Levelynk_Theme {
         // Load AI Engine
         require_once LEVELYNK_DIR . '/includes/core/class-ai-engine.php';
         
-        // Load Abilities API integration if Plugin active or just check for class existence to avoid fatal errors
-        // Note: For Phase 1 we will require the library via Composer so it will be autoloaded there, 
-        // but for now we keep this placeholder.
+        // Load Abilities API integration
+        require_once LEVELYNK_DIR . '/includes/core/class-ability-registry.php';
+        require_once LEVELYNK_DIR . '/includes/core/abstract-ability.php';
+        
+        // Initialize Registry
+        Levelynk_Ability_Registry::get_instance();
     }
 
     /**
