@@ -139,16 +139,13 @@
   - JSON → Block structure conversion
   - theme.json integration
   - Allowed blocks whitelist
-- [ ] Implement `class-pattern-validator.php` (Deferred for now)
-  - Schema validation
-  - Security checks
-  - Attribute sanitization
-- [ ] Create React UI: `src/components/LayoutGenerator/`
-  - Prompt input interface
-  - Block preview
-  - Insert to editor functionality
-  - **Use Abilities REST API** 🆕
-- [ ] Add to block editor sidebar
+- [x] Implement `class-block-mapper.php`
+  - JSON → Block structure conversion
+  - theme.json integration
+  - Allowed blocks whitelist
+- [->] Implement `class-pattern-validator.php` (Moved to Sprint 2 - Security Polish)
+- [->] Create React UI: `src/components/LayoutGenerator/` (Moved to Sprint 2 - Layout UI)
+- [->] Add to block editor sidebar (Moved to Sprint 2 - Layout UI)
 
 **Owner:** Developer  
 **Priority:** P0 (MVP Feature)  
@@ -166,11 +163,9 @@
   - [x] Site type detection wizard (Logic only)
   - [x] AI content generation
   - [x] Page/menu creation
-- [ ] Implement `class-content-templates.php` (Refactor needed)
-  - Template definitions for each site type
-  - Prompt engineering
-- [ ] Create activation wizard UI (Deferred to UI Sprint)
-- [ ] Add theme customizer integration (Deferred)
+- [->] Implement `class-content-templates.php` (Moved to Sprint 2 - Templates)
+- [->] Create activation wizard UI (Moved to Sprint 2 - Demo UI)
+- [->] Add theme customizer integration (Moved to Sprint 2 - Demo UI)
 - [ ] Test with multiple site types:
   - Church
   - Agency
@@ -183,9 +178,21 @@
 
 ---
 
-## 🎯 Next Sprint (Weeks 3-4)
+## � Sprint 2: Frontend & UI Implementation (Weeks 3-4)
 
-### 7. AI Copy Rewriter
+### 8. AI UI Components (Layout & Copy)
+- [ ] **Layout Generator UI** (From Item #5)
+  - React Interface `src/components/LayoutGenerator/`
+  - Sidebar integration
+- [ ] **Copy Rewriter UI** (From Item #7)
+  - Block Toolbar integration
+  - Floating UI for "Rewrite" button
+- [ ] **Demo Generator Wizard** (From Item #6)
+  - Full-screen Admin Wizard
+
+### 9. Semantic Search
+- [ ] Install Vector Database (ChromaDB or similar local)
+- [ ] Create `includes/features/semantic-search/`
 - [x] Create `includes/features/copy-rewriter/`
 - [x] **Register as WordPress Ability** 🆕
   ```php
@@ -195,9 +202,7 @@
   - [x] Tone analysis
   - [x] Rewrite logic
   - [x] Grammar check
-- [ ] Implement UI Components (Deferred to UI Sprint)
-  - Block Toolbar integration
-  - Real-time suggestions
+- [->] Implement UI Components (Moved to Sprint 2 - Copy UI)
 - [ ] Create `includes/features/copy-rewriter/`
 - [ ] Implement `class-copy-rewriter.php`
 - [ ] Implement `class-tone-analyzer.php`
