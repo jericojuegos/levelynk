@@ -11,7 +11,7 @@
     "lint:css": "wp-scripts lint-style",
     "lint:js": "wp-scripts lint-js",
     "packages-update": "wp-scripts packages-update",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cross-env WP_TESTS_DIR=\"C:/Users/Jerico/AppData/Local/Temp/wordpress-tests-lib\" vendor/bin/phpunit"
   },
   "dependencies": {
     "@wordpress/api-fetch": "^6.45.0",
@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@wordpress/scripts": "^26.16.0",
+    "cross-env": "^10.1.0",
     "sass": "^1.69.5"
   },
   "browserslist": [
