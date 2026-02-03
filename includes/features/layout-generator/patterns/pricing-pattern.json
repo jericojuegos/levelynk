@@ -1,0 +1,234 @@
+{
+    "name": "Pricing Section",
+    "description": "A 2-column pricing table with plan cards",
+    "sections": [
+        {
+            "blockName": "core/cover",
+            "attrs": {
+                "align": "full",
+                "dimRatio": 50,
+                "overlayColor": "contrast",
+                "minHeight": 500,
+                "isDark": true,
+                "style": {
+                    "spacing": {
+                        "padding": {
+                            "top": "var:preset|spacing|70",
+                            "bottom": "var:preset|spacing|70"
+                        }
+                    }
+                }
+            },
+            "innerBlocks": [
+                {
+                    "blockName": "core/group",
+                    "attrs": {
+                        "align": "wide",
+                        "layout": {
+                            "type": "constrained"
+                        }
+                    },
+                    "innerBlocks": [
+                        {
+                            "blockName": "core/heading",
+                            "attrs": {
+                                "level": 2,
+                                "textAlign": "center",
+                                "textColor": "base",
+                                "content": "Choose Your Plan"
+                            },
+                            "innerBlocks": []
+                        },
+                        {
+                            "blockName": "core/paragraph",
+                            "attrs": {
+                                "textAlign": "center",
+                                "textColor": "base",
+                                "content": "Simple, transparent pricing for everyone."
+                            },
+                            "innerBlocks": []
+                        },
+                        {
+                            "blockName": "core/columns",
+                            "attrs": {
+                                "align": "wide",
+                                "style": {
+                                    "spacing": {
+                                        "margin": {
+                                            "top": "var:preset|spacing|60"
+                                        },
+                                        "blockGap": {
+                                            "left": "var:preset|spacing|50"
+                                        }
+                                    }
+                                }
+                            },
+                            "innerBlocks": [
+                                {
+                                    "blockName": "core/column",
+                                    "attrs": {
+                                        "width": "50%"
+                                    },
+                                    "innerBlocks": [
+                                        {
+                                            "blockName": "core/group",
+                                            "attrs": {
+                                                "backgroundColor": "base",
+                                                "textColor": "contrast",
+                                                "style": {
+                                                    "spacing": {
+                                                        "padding": {
+                                                            "top": "var:preset|spacing|60",
+                                                            "right": "var:preset|spacing|50",
+                                                            "bottom": "var:preset|spacing|60",
+                                                            "left": "var:preset|spacing|50"
+                                                        }
+                                                    },
+                                                    "border": {
+                                                        "radius": "8px"
+                                                    }
+                                                },
+                                                "layout": {
+                                                    "type": "constrained"
+                                                }
+                                            },
+                                            "innerBlocks": [
+                                                {
+                                                    "blockName": "core/heading",
+                                                    "attrs": {
+                                                        "level": 3,
+                                                        "textAlign": "center",
+                                                        "content": "Basic"
+                                                    },
+                                                    "innerBlocks": []
+                                                },
+                                                {
+                                                    "blockName": "core/paragraph",
+                                                    "attrs": {
+                                                        "textAlign": "center",
+                                                        "fontSize": "xx-large",
+                                                        "content": "$19/month"
+                                                    },
+                                                    "innerBlocks": []
+                                                },
+                                                {
+                                                    "blockName": "core/paragraph",
+                                                    "attrs": {
+                                                        "textAlign": "center",
+                                                        "content": "5 Users • 10GB Storage • Email Support • Basic Analytics"
+                                                    },
+                                                    "innerBlocks": []
+                                                },
+                                                {
+                                                    "blockName": "core/buttons",
+                                                    "attrs": {
+                                                        "layout": {
+                                                            "type": "flex",
+                                                            "justifyContent": "center"
+                                                        }
+                                                    },
+                                                    "innerBlocks": [
+                                                        {
+                                                            "blockName": "core/button",
+                                                            "attrs": {
+                                                                "text": "Get Started",
+                                                                "url": "#",
+                                                                "backgroundColor": "primary",
+                                                                "textColor": "base"
+                                                            },
+                                                            "innerBlocks": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "blockName": "core/column",
+                                    "attrs": {
+                                        "width": "50%"
+                                    },
+                                    "innerBlocks": [
+                                        {
+                                            "blockName": "core/group",
+                                            "attrs": {
+                                                "backgroundColor": "primary",
+                                                "textColor": "base",
+                                                "style": {
+                                                    "spacing": {
+                                                        "padding": {
+                                                            "top": "var:preset|spacing|60",
+                                                            "right": "var:preset|spacing|50",
+                                                            "bottom": "var:preset|spacing|60",
+                                                            "left": "var:preset|spacing|50"
+                                                        }
+                                                    },
+                                                    "border": {
+                                                        "radius": "8px"
+                                                    }
+                                                },
+                                                "layout": {
+                                                    "type": "constrained"
+                                                }
+                                            },
+                                            "innerBlocks": [
+                                                {
+                                                    "blockName": "core/heading",
+                                                    "attrs": {
+                                                        "level": 3,
+                                                        "textAlign": "center",
+                                                        "content": "Pro"
+                                                    },
+                                                    "innerBlocks": []
+                                                },
+                                                {
+                                                    "blockName": "core/paragraph",
+                                                    "attrs": {
+                                                        "textAlign": "center",
+                                                        "fontSize": "xx-large",
+                                                        "content": "$49/month"
+                                                    },
+                                                    "innerBlocks": []
+                                                },
+                                                {
+                                                    "blockName": "core/paragraph",
+                                                    "attrs": {
+                                                        "textAlign": "center",
+                                                        "content": "Unlimited Users • 100GB Storage • Priority Support • Advanced Analytics"
+                                                    },
+                                                    "innerBlocks": []
+                                                },
+                                                {
+                                                    "blockName": "core/buttons",
+                                                    "attrs": {
+                                                        "layout": {
+                                                            "type": "flex",
+                                                            "justifyContent": "center"
+                                                        }
+                                                    },
+                                                    "innerBlocks": [
+                                                        {
+                                                            "blockName": "core/button",
+                                                            "attrs": {
+                                                                "text": "Get Started",
+                                                                "url": "#",
+                                                                "backgroundColor": "base",
+                                                                "textColor": "primary"
+                                                            },
+                                                            "innerBlocks": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

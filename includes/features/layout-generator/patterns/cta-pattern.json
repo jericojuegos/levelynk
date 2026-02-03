@@ -1,0 +1,95 @@
+{
+    "name": "Call to Action",
+    "description": "A simple CTA section with heading and button",
+    "sections": [
+        {
+            "blockName": "core/group",
+            "attrs": {
+                "align": "full",
+                "backgroundColor": "primary",
+                "textColor": "base",
+                "style": {
+                    "spacing": {
+                        "padding": {
+                            "top": "var:preset|spacing|70",
+                            "bottom": "var:preset|spacing|70"
+                        }
+                    }
+                },
+                "layout": {
+                    "type": "constrained"
+                }
+            },
+            "innerBlocks": [
+                {
+                    "blockName": "core/heading",
+                    "attrs": {
+                        "level": 2,
+                        "textAlign": "center",
+                        "content": "Ready to Get Started?"
+                    },
+                    "innerBlocks": []
+                },
+                {
+                    "blockName": "core/paragraph",
+                    "attrs": {
+                        "textAlign": "center",
+                        "fontSize": "large",
+                        "content": "Join thousands of satisfied customers and start your journey today."
+                    },
+                    "innerBlocks": []
+                },
+                {
+                    "blockName": "core/buttons",
+                    "attrs": {
+                        "layout": {
+                            "type": "flex",
+                            "justifyContent": "center"
+                        },
+                        "style": {
+                            "spacing": {
+                                "margin": {
+                                    "top": "var:preset|spacing|50"
+                                }
+                            }
+                        }
+                    },
+                    "innerBlocks": [
+                        {
+                            "blockName": "core/button",
+                            "attrs": {
+                                "text": "Start Free Trial",
+                                "url": "#",
+                                "backgroundColor": "base",
+                                "textColor": "primary",
+                                "style": {
+                                    "border": {
+                                        "radius": "4px"
+                                    }
+                                }
+                            },
+                            "innerBlocks": []
+                        },
+                        {
+                            "blockName": "core/button",
+                            "attrs": {
+                                "text": "Learn More",
+                                "url": "#",
+                                "className": "is-style-outline",
+                                "textColor": "base",
+                                "style": {
+                                    "border": {
+                                        "radius": "4px",
+                                        "color": "var:preset|color|base",
+                                        "width": "2px"
+                                    }
+                                }
+                            },
+                            "innerBlocks": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

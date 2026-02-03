@@ -1,0 +1,133 @@
+{
+    "name": "Features Section",
+    "description": "A 3-column layout with icons and feature descriptions",
+    "sections": [
+        {
+            "blockName": "core/group",
+            "attrs": {
+                "align": "full",
+                "backgroundColor": "light-gray",
+                "style": {
+                    "spacing": {
+                        "padding": {
+                            "top": "var:preset|spacing|70",
+                            "bottom": "var:preset|spacing|70"
+                        }
+                    }
+                },
+                "layout": {
+                    "type": "constrained"
+                }
+            },
+            "innerBlocks": [
+                {
+                    "blockName": "core/heading",
+                    "attrs": {
+                        "level": 2,
+                        "textAlign": "center",
+                        "textColor": "contrast",
+                        "content": "Why Choose Us"
+                    },
+                    "innerBlocks": []
+                },
+                {
+                    "blockName": "core/paragraph",
+                    "attrs": {
+                        "textAlign": "center",
+                        "textColor": "dark-gray",
+                        "content": "Here's what makes us different from the competition."
+                    },
+                    "innerBlocks": []
+                },
+                {
+                    "blockName": "core/columns",
+                    "attrs": {
+                        "align": "wide",
+                        "style": {
+                            "spacing": {
+                                "margin": {
+                                    "top": "var:preset|spacing|60"
+                                },
+                                "blockGap": {
+                                    "left": "var:preset|spacing|50",
+                                    "top": "var:preset|spacing|50"
+                                }
+                            }
+                        }
+                    },
+                    "innerBlocks": [
+                        {
+                            "blockName": "core/column",
+                            "attrs": {},
+                            "innerBlocks": [
+                                {
+                                    "blockName": "core/heading",
+                                    "attrs": {
+                                        "level": 3,
+                                        "textAlign": "center",
+                                        "content": "🚀 Fast Performance"
+                                    },
+                                    "innerBlocks": []
+                                },
+                                {
+                                    "blockName": "core/paragraph",
+                                    "attrs": {
+                                        "textAlign": "center",
+                                        "content": "Lightning-fast load times ensure your users never wait."
+                                    },
+                                    "innerBlocks": []
+                                }
+                            ]
+                        },
+                        {
+                            "blockName": "core/column",
+                            "attrs": {},
+                            "innerBlocks": [
+                                {
+                                    "blockName": "core/heading",
+                                    "attrs": {
+                                        "level": 3,
+                                        "textAlign": "center",
+                                        "content": "🔒 Secure & Reliable"
+                                    },
+                                    "innerBlocks": []
+                                },
+                                {
+                                    "blockName": "core/paragraph",
+                                    "attrs": {
+                                        "textAlign": "center",
+                                        "content": "Enterprise-grade security protects your data at all times."
+                                    },
+                                    "innerBlocks": []
+                                }
+                            ]
+                        },
+                        {
+                            "blockName": "core/column",
+                            "attrs": {},
+                            "innerBlocks": [
+                                {
+                                    "blockName": "core/heading",
+                                    "attrs": {
+                                        "level": 3,
+                                        "textAlign": "center",
+                                        "content": "💡 Easy to Use"
+                                    },
+                                    "innerBlocks": []
+                                },
+                                {
+                                    "blockName": "core/paragraph",
+                                    "attrs": {
+                                        "textAlign": "center",
+                                        "content": "Intuitive interface that anyone can use without training."
+                                    },
+                                    "innerBlocks": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,91 @@
+{
+    "name": "Hero Section",
+    "description": "A full-width cover block with heading, subtitle, and CTA button",
+    "sections": [
+        {
+            "blockName": "core/cover",
+            "attrs": {
+                "align": "full",
+                "dimRatio": 50,
+                "overlayColor": "contrast",
+                "minHeight": 600,
+                "isDark": true,
+                "style": {
+                    "spacing": {
+                        "padding": {
+                            "top": "var:preset|spacing|70",
+                            "bottom": "var:preset|spacing|70"
+                        }
+                    }
+                }
+            },
+            "innerBlocks": [
+                {
+                    "blockName": "core/group",
+                    "attrs": {
+                        "align": "wide",
+                        "layout": {
+                            "type": "constrained"
+                        }
+                    },
+                    "innerBlocks": [
+                        {
+                            "blockName": "core/heading",
+                            "attrs": {
+                                "level": 1,
+                                "textAlign": "center",
+                                "textColor": "base",
+                                "fontSize": "xx-large",
+                                "content": "Welcome to Our Platform"
+                            },
+                            "innerBlocks": []
+                        },
+                        {
+                            "blockName": "core/paragraph",
+                            "attrs": {
+                                "textAlign": "center",
+                                "textColor": "base",
+                                "fontSize": "large",
+                                "content": "Discover how we can help you achieve your goals with our innovative solutions."
+                            },
+                            "innerBlocks": []
+                        },
+                        {
+                            "blockName": "core/buttons",
+                            "attrs": {
+                                "layout": {
+                                    "type": "flex",
+                                    "justifyContent": "center"
+                                },
+                                "style": {
+                                    "spacing": {
+                                        "margin": {
+                                            "top": "var:preset|spacing|50"
+                                        }
+                                    }
+                                }
+                            },
+                            "innerBlocks": [
+                                {
+                                    "blockName": "core/button",
+                                    "attrs": {
+                                        "text": "Get Started",
+                                        "url": "#",
+                                        "backgroundColor": "primary",
+                                        "textColor": "base",
+                                        "style": {
+                                            "border": {
+                                                "radius": "4px"
+                                            }
+                                        }
+                                    },
+                                    "innerBlocks": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

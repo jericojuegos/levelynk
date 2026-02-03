@@ -1,18 +1,31 @@
 
 import React, { useState } from 'react';
 import apiFetch from '@wordpress/api-fetch';
-import { Button, TextareaControl, Spinner } from '@wordpress/components';
+import { Button, TextareaControl, TextControl, SelectControl, Spinner, Panel, PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { useDispatch } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 
 export const LayoutGenerator = () => {
     const [prompt, setPrompt] = useState('');
+    const [businessContext, setBusinessContext] = useState('');
+    const [pageType, setPageType] = useState('landing');
     const [isLoading, setIsLoading] = useState(false);
     const [result, setResult] = useState(null);
     const [error, setError] = useState(null);
 
     const { insertBlocks } = useDispatch('core/block-editor');
+
+    const pageTypeOptions = [
+        { label: __('Landing Page', 'levelynk'), value: 'landing' },
+        { label: __('Hero Section', 'levelynk'), value: 'hero' },
+        { label: __('Features Section', 'levelynk'), value: 'features' },
+        { label: __('Pricing Section', 'levelynk'), value: 'pricing' },
+        { label: __('Call to Action', 'levelynk'), value: 'cta' },
+        { label: __('About Section', 'levelynk'), value: 'about' },
+        { label: __('Contact Section', 'levelynk'), value: 'contact' },
+        { label: __('Blog Section', 'levelynk'), value: 'blog' },
+    ];
 
     const handleGenerate = async () => {
         setIsLoading(true);
@@ -23,7 +36,11 @@ export const LayoutGenerator = () => {
             const response = await apiFetch({
                 path: '/levelynk/v1/generate-layout',
                 method: 'POST',
-                data: { prompt }
+                data: {
+                    prompt,
+                    context: pageType,
+                    business_context: businessContext
+                }
             });
 
             setResult(response);
@@ -37,8 +54,6 @@ export const LayoutGenerator = () => {
     const handleInsertBlocks = () => {
         console.log('Insert Blocks clicked', result);
 
-        // The API returns { blocks: [...], html: '...', raw_ai: '...' }
-        // Check for blocks array (not sections)
         if (!result || !result.blocks || result.blocks.length === 0) {
             console.error('No blocks found in result:', result);
             setError(__('No layout data available to insert. The AI may have returned an empty response.', 'levelynk'));
@@ -47,21 +62,16 @@ export const LayoutGenerator = () => {
 
         try {
             console.log('Converting blocks to WordPress blocks...', result.blocks);
-            // Convert the block data to WordPress block objects
             const blocks = result.blocks.map(blockData => {
                 console.log('Converting block:', blockData);
                 return convertToBlock(blockData);
             });
 
             console.log('Blocks created:', blocks);
-            console.log('insertBlocks function:', insertBlocks);
-
-            // Insert blocks at the end of the document
             insertBlocks(blocks);
-
             console.log('Blocks inserted successfully');
 
-            // Clear the result after insertion
+            // Clear after insertion
             setResult(null);
             setPrompt('');
         } catch (err) {
@@ -72,7 +82,6 @@ export const LayoutGenerator = () => {
 
     // Helper function to recursively convert block data to WordPress blocks
     const convertToBlock = (blockData) => {
-        // Support both 'type' and 'blockName' (Gemini uses different formats)
         const blockType = blockData.type || blockData.blockName;
         const { attrs, attributes, innerBlocks } = blockData;
 
@@ -81,10 +90,8 @@ export const LayoutGenerator = () => {
             throw new Error('Block is missing type/blockName property');
         }
 
-        // Use 'attrs' or 'attributes' (Gemini might use either)
         const blockAttrs = attrs || attributes || {};
 
-        // Recursively convert inner blocks
         const innerBlockObjects = (innerBlocks || []).map(innerBlock =>
             convertToBlock(innerBlock)
         );
@@ -94,41 +101,88 @@ export const LayoutGenerator = () => {
     };
 
     return (
-        <div className="levelynk-layout-generator">
-            <h3>{__('AI Layout Generator', 'levelynk')}</h3>
+        <div className="levelynk-layout-generator" style={{ padding: '0 10px' }}>
+            <h3 style={{ marginBottom: '16px' }}>{__('AI Layout Generator 2.0', 'levelynk')}</h3>
 
-            <TextareaControl
-                label={__('Describe the section you want:', 'levelynk')}
-                value={prompt}
-                onChange={(value) => setPrompt(value)}
-                rows={4}
-                placeholder={__('e.g., A three-column pricing table with a dark background...', 'levelynk')}
-            />
+            <PanelBody title={__('Context Settings', 'levelynk')} initialOpen={true}>
+                <SelectControl
+                    label={__('Section Type', 'levelynk')}
+                    value={pageType}
+                    options={pageTypeOptions}
+                    onChange={setPageType}
+                    help={__('Choose the type of section to generate', 'levelynk')}
+                />
+
+                <TextControl
+                    label={__('Business Context', 'levelynk')}
+                    value={businessContext}
+                    onChange={setBusinessContext}
+                    placeholder={__('e.g., A premium coffee roastery...', 'levelynk')}
+                    help={__('Describe your business for tailored content (optional)', 'levelynk')}
+                />
+            </PanelBody>
+
+            <div style={{ marginTop: '16px' }}>
+                <TextareaControl
+                    label={__('What do you want to create?', 'levelynk')}
+                    value={prompt}
+                    onChange={(value) => setPrompt(value)}
+                    rows={4}
+                    placeholder={__('e.g., A hero section with a headline about freshly roasted coffee, a subtitle about our artisan process, and a "Shop Now" button', 'levelynk')}
+                />
+            </div>
 
             <Button
                 isPrimary
                 isBusy={isLoading}
                 disabled={isLoading || !prompt}
                 onClick={handleGenerate}
+                style={{ marginTop: '8px' }}
             >
                 {isLoading ? __('Generating...', 'levelynk') : __('Generate Layout', 'levelynk')}
             </Button>
 
-            {error && <div className="notice notice-error"><p>{error}</p></div>}
+            {error && (
+                <div className="notice notice-error" style={{ marginTop: '16px', padding: '10px' }}>
+                    <p style={{ margin: 0 }}>{error}</p>
+                </div>
+            )}
 
             {result && (
-                <div className="levelynk-results">
-                    <h4>{__('Suggested Layout:', 'levelynk')}</h4>
-                    <Button
-                        isSecondary
-                        onClick={handleInsertBlocks}
-                        style={{ marginBottom: '10px' }}
-                    >
-                        {__('Insert Blocks', 'levelynk')}
-                    </Button>
-                    <pre style={{ maxHeight: '300px', overflow: 'auto', fontSize: '11px' }}>
-                        {JSON.stringify(result, null, 2)}
-                    </pre>
+                <div className="levelynk-results" style={{ marginTop: '16px' }}>
+                    <h4 style={{ marginBottom: '8px' }}>{__('Generated Layout:', 'levelynk')}</h4>
+
+                    <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+                        <Button
+                            isPrimary
+                            onClick={handleInsertBlocks}
+                        >
+                            {__('Insert Blocks', 'levelynk')}
+                        </Button>
+                        <Button
+                            isSecondary
+                            onClick={() => setResult(null)}
+                        >
+                            {__('Discard', 'levelynk')}
+                        </Button>
+                    </div>
+
+                    <details style={{ marginTop: '8px' }}>
+                        <summary style={{ cursor: 'pointer', fontSize: '12px', color: '#666' }}>
+                            {__('View Raw JSON', 'levelynk')}
+                        </summary>
+                        <pre style={{
+                            maxHeight: '200px',
+                            overflow: 'auto',
+                            fontSize: '10px',
+                            background: '#f0f0f0',
+                            padding: '8px',
+                            borderRadius: '4px',
+                            marginTop: '8px'
+                        }}>
+                            {JSON.stringify(result, null, 2)}
+                        </pre>
+                    </details>
                 </div>
             )}
         </div>

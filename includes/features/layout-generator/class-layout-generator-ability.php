@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once LEVELYNK_DIR . '/includes/core/abstract-ability.php';
+require_once LEVELYNK_DIR . '/includes/features/layout-generator/class-theme-context.php';
 
 class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
 
@@ -43,7 +44,11 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
                         'context' => array(
                             'type'        => 'string',
                             'description' => __( 'Context (e.g., "landing-page", "about-section").', 'levelynk' ),
-                            'enum'        => array( 'landing', 'about', 'contact', 'features', 'blog' ),
+                            'enum'        => array( 'landing', 'about', 'contact', 'features', 'blog', 'pricing', 'hero', 'cta' ),
+                        ),
+                        'business_context' => array(
+                            'type'        => 'string',
+                            'description' => __( 'Business description for contextual content.', 'levelynk' ),
                         ),
                     ),
                     'required'   => array( 'prompt' ),
@@ -77,13 +82,14 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
      * @return array|WP_Error
      */
     public function execute( $data ) {
-        // 1. Validate Input (Handled by Abilities API schema, but good to be safe)
+        // 1. Validate Input
         if ( empty( $data['prompt'] ) ) {
             return new WP_Error( 'missing_prompt', __( 'Prompt is required.', 'levelynk' ) );
         }
 
-        $prompt  = sanitize_text_field( $data['prompt'] );
-        $context = isset( $data['context'] ) ? sanitize_text_field( $data['context'] ) : 'landing';
+        $prompt           = sanitize_text_field( $data['prompt'] );
+        $context          = isset( $data['context'] ) ? sanitize_text_field( $data['context'] ) : 'landing';
+        $business_context = isset( $data['business_context'] ) ? sanitize_text_field( $data['business_context'] ) : '';
 
         // 2. Call AI Engine
         $ai_engine = Levelynk_AI_Engine::get_instance();
@@ -94,14 +100,11 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
 
         $service = $ai_engine->get_service();
         
-        // Construct a structured prompt for the AI
-        $system_prompt = "You are a WordPress Block Pattern generator. 
-        Create a JSON structure for a '{$context}' section based on the user's description.
-        Return ONLY valid JSON. 
-        Structure: { \"sections\": [ { \"type\": \"core/cover\", ... } ] }
-        Allowed blocks: core/paragraph, core/heading, core/image, core/cover, core/columns, core/group, core/buttons.";
+        // 3. Build Enhanced System Prompt
+        $system_prompt = $this->build_enhanced_prompt( $context, $business_context );
+        $full_prompt   = $system_prompt . "\n\n## User Request\n" . $prompt;
 
-        $response = $service->generate_text( $system_prompt . "\nUser: " . $prompt, array(
+        $response = $service->generate_text( $full_prompt, array(
             'temperature' => 0.7,
         ) );
 
@@ -109,7 +112,7 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
             return $response;
         }
 
-        // 3. Parse and Map to Blocks
+        // 4. Parse and Map to Blocks
         require_once dirname( __FILE__ ) . '/class-block-mapper.php';
         $blocks = Levelynk_Block_Mapper::map( $response['choices'][0]['message']['content'] );
         
@@ -119,8 +122,109 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
 
         return array(
             'blocks' => $blocks,
-            'html'   => '<!-- Generated Content Mapped -->', // In a real scenario, we might verify-render this
+            'html'   => '<!-- Generated Content Mapped -->',
             'raw_ai' => isset($response['choices'][0]['message']['content']) ? $response['choices'][0]['message']['content'] : '',
         );
+    }
+
+    /**
+     * Build an enhanced system prompt with theme context and few-shot examples.
+     *
+     * @param string $context         Page context type.
+     * @param string $business_context Business description.
+     * @return string Enhanced system prompt.
+     */
+    private function build_enhanced_prompt( $context, $business_context = '' ) {
+        $prompt = "You are an expert WordPress Block Pattern generator for the Levelynk theme.\n";
+        $prompt .= "Your task is to create beautiful, production-ready page layouts using WordPress blocks.\n\n";
+
+        // Inject Theme Context
+        $prompt .= Levelynk_Theme_Context::get_ai_context() . "\n";
+
+        // Block Structure Rules
+        $prompt .= "## Block Structure Rules\n";
+        $prompt .= "1. Use `blockName` for block identification (e.g., 'core/cover', 'core/heading')\n";
+        $prompt .= "2. Use `attrs` for block attributes\n";
+        $prompt .= "3. Use `innerBlocks` for nested blocks (always an array)\n";
+        $prompt .= "4. Use `content` attribute for actual text (NOT placeholder)\n";
+        $prompt .= "5. Reference colors with: `var:preset|color|{slug}` or use preset names like `backgroundColor: 'primary'`\n";
+        $prompt .= "6. Reference spacing with: `var:preset|spacing|{slug}`\n\n";
+
+        // Allowed Blocks
+        $prompt .= "## Allowed Blocks\n";
+        $prompt .= "Only use these stable WordPress core blocks:\n";
+        $prompt .= "- core/paragraph (for text)\n";
+        $prompt .= "- core/heading (for titles, levels 1-6)\n";
+        $prompt .= "- core/image (for images)\n";
+        $prompt .= "- core/cover (for hero sections with background)\n";
+        $prompt .= "- core/group (for containers and sections)\n";
+        $prompt .= "- core/columns / core/column (for multi-column layouts)\n";
+        $prompt .= "- core/buttons / core/button (for CTAs)\n";
+        $prompt .= "- core/list (for bullet points)\n\n";
+
+        // Load Few-Shot Example
+        $example = $this->get_pattern_example( $context );
+        if ( $example ) {
+            $prompt .= "## Example Pattern\n";
+            $prompt .= "Here's an example of a well-structured '{$context}' section:\n";
+            $prompt .= "```json\n" . json_encode( $example, JSON_PRETTY_PRINT ) . "\n```\n\n";
+        }
+
+        // Business Context
+        if ( ! empty( $business_context ) ) {
+            $prompt .= "## Business Context\n";
+            $prompt .= "The client's business: {$business_context}\n";
+            $prompt .= "Generate content that is relevant and tailored to this business.\n\n";
+        }
+
+        // Output Requirements
+        $prompt .= "## Output Requirements\n";
+        $prompt .= "Return ONLY valid JSON with this structure:\n";
+        $prompt .= "```json\n";
+        $prompt .= "{\n";
+        $prompt .= '  "sections": [' . "\n";
+        $prompt .= "    { \"blockName\": \"core/cover\", \"attrs\": {...}, \"innerBlocks\": [...] }\n";
+        $prompt .= "  ]\n";
+        $prompt .= "}\n";
+        $prompt .= "```\n";
+        $prompt .= "Do NOT include any markdown code fences or explanations. Return ONLY the JSON object.\n";
+
+        return $prompt;
+    }
+
+    /**
+     * Get a pattern example for few-shot learning.
+     *
+     * @param string $context The context type.
+     * @return array|null Pattern data or null.
+     */
+    private function get_pattern_example( $context ) {
+        $pattern_map = array(
+            'hero'     => 'hero-pattern.json',
+            'landing'  => 'hero-pattern.json',
+            'features' => 'features-pattern.json',
+            'pricing'  => 'pricing-pattern.json',
+            'cta'      => 'cta-pattern.json',
+            'about'    => 'features-pattern.json',
+            'contact'  => 'cta-pattern.json',
+            'blog'     => 'features-pattern.json',
+        );
+
+        $pattern_file = isset( $pattern_map[ $context ] ) ? $pattern_map[ $context ] : 'hero-pattern.json';
+        $pattern_path = dirname( __FILE__ ) . '/patterns/' . $pattern_file;
+
+        if ( ! file_exists( $pattern_path ) ) {
+            return null;
+        }
+
+        $content = file_get_contents( $pattern_path );
+        $data    = json_decode( $content, true );
+
+        if ( json_last_error() !== JSON_ERROR_NONE || ! isset( $data['sections'] ) ) {
+            return null;
+        }
+
+        // Return just one section as example
+        return array( 'sections' => array( $data['sections'][0] ) );
     }
 }
