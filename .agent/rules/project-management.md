@@ -40,3 +40,8 @@ trigger: always_on
   - Example: `[!] Integrate Payment API (Blocked: waiting for API credentials)`
 - **Scope Control:** Do NOT expand a task beyond its original definition.
   - If additional work is discovered, create a **NEW** task.
+
+## 6. Roadmap Alignment
+- **Periodic Check:** At the end of every Sprint or major feature completion, cross-reference `ACTION_ITEMS.md` with `ROADMAP.md`.
+- **Syncing:** Ensure `task.md` (Agent Memory) matches `ACTION_ITEMS.md` (Project Truth).
+- **Drift Prevention:** If a proposed task is not in the Roadmap, flag it for review before starting.
