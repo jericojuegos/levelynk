@@ -209,7 +209,7 @@
 
 **Verification:**
 - **What was tested:** Complete semantic search pipeline (indexing + querying)
-- **How it was verified:** Created `verify-search.php` script that:
+- **How it was verified:** Created `tests/verification/semantic-search.php` script that:
   1. Creates a test post about "Arabica Coffee"
   2. Indexes it via `levelynk/index-content` ability
   3. Searches for "sweet coffee beans" via `levelynk/search-semantic`
