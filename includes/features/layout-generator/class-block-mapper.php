@@ -22,9 +22,17 @@ class Levelynk_Block_Mapper {
     public static function map( $json_content ) {
         // 1. Clean JSON (AI sometimes wraps in markdown ```json ... ```)
         $clean_json = self::clean_json( $json_content );
+        
+        // Debug logging
+        error_log( 'Block Mapper - Raw JSON Length: ' . strlen( $json_content ) );
+        error_log( 'Block Mapper - Raw JSON: ' . substr( $json_content, 0, 2000 ) );
+        error_log( 'Block Mapper - Clean JSON Length: ' . strlen( $clean_json ) );
+        error_log( 'Block Mapper - Clean JSON: ' . substr( $clean_json, 0, 2000 ) );
+        
         $data       = json_decode( $clean_json, true );
 
         if ( json_last_error() !== JSON_ERROR_NONE ) {
+            error_log( 'Block Mapper - JSON Error: ' . json_last_error_msg() );
             return new WP_Error( 'invalid_json', __( 'AI returned invalid JSON.', 'levelynk' ) );
         }
 
@@ -44,71 +52,35 @@ class Levelynk_Block_Mapper {
 
     /**
      * Map a single section to a block.
+     * 
+     * Since Gemini returns proper WordPress block JSON structure,
+     * we pass it through directly, just normalizing the format.
      *
      * @param array $section Section data.
      * @return array Block attributes.
      */
     private static function map_section( $section ) {
-        $type = isset( $section['type'] ) ? $section['type'] : 'core/group';
-
-        // Basic mapping logic (Expand this with detailed block attribute mapping)
-        switch ( $type ) {
-            case 'hero':
-            case 'core/cover':
-                return array(
-                    'blockName' => 'core/cover',
-                    'attrs'     => array(
-                        'overlayColor' => 'black',
-                        'dimRatio'     => 50,
-                        'align'        => 'full',
-                    ),
-                    'innerBlocks' => array(
-                        array(
-                            'blockName' => 'core/heading',
-                            'attrs'     => array(
-                                'content'   => isset( $section['title'] ) ? $section['title'] : 'Welcome',
-                                'textAlign' => 'center',
-                                'level'     => 1,
-                            ),
-                        ),
-                        array(
-                            'blockName' => 'core/paragraph',
-                            'attrs'     => array(
-                                'content'   => isset( $section['content'] ) ? $section['content'] : '',
-                                'textAlign' => 'center',
-                                'fontSize'  => 'large',
-                            ),
-                        ),
-                    ),
-                );
-
-            case 'features':
-            case 'core/columns':
-                return array(
-                    'blockName' => 'core/columns',
-                    'attrs'     => array(
-                        'align' => 'wide',
-                    ),
-                    'innerBlocks' => self::create_columns( isset( $section['items'] ) ? $section['items'] : array() ),
-                );
-
-            default:
-                // Fallback to Group
-                return array(
-                    'blockName' => 'core/group',
-                    'attrs'     => array(
-                        'layout' => array( 'type' => 'constrained' ),
-                    ),
-                    'innerBlocks' => array(
-                        array(
-                            'blockName' => 'core/paragraph',
-                            'attrs'     => array(
-                                'content' => isset( $section['content'] ) ? $section['content'] : 'Section content',
-                            ),
-                        ),
-                    ),
-                );
+        // Get block type - support both 'type' and 'blockName'
+        $block_name = isset( $section['type'] ) ? $section['type'] : 
+                     ( isset( $section['blockName'] ) ? $section['blockName'] : 'core/group' );
+        
+        // Get attributes - support both 'attrs' and 'attributes'
+        $attrs = isset( $section['attrs'] ) ? $section['attrs'] : 
+                ( isset( $section['attributes'] ) ? $section['attributes'] : array() );
+        
+        // Recursively process inner blocks
+        $inner_blocks = array();
+        if ( isset( $section['innerBlocks'] ) && is_array( $section['innerBlocks'] ) ) {
+            foreach ( $section['innerBlocks'] as $inner_block ) {
+                $inner_blocks[] = self::map_section( $inner_block );
+            }
         }
+        
+        return array(
+            'blockName'   => $block_name,
+            'attrs'       => $attrs,
+            'innerBlocks' => $inner_blocks,
+        );
     }
 
     /**
@@ -151,8 +123,24 @@ class Levelynk_Block_Mapper {
      * @return string Clean JSON.
      */
     private static function clean_json( $string ) {
-        $string = preg_replace( '/^```json/', '', $string );
-        $string = preg_replace( '/```$/', '', $string );
+        $string = trim( $string );
+        
+        // Remove opening markdown markers
+        if ( strpos( $string, '```json' ) === 0 ) {
+            $string = substr( $string, 7 ); // Remove ```json
+        } elseif ( strpos( $string, '```' ) === 0 ) {
+            $string = substr( $string, 3 ); // Remove ```
+        }
+        
+        // Remove closing markdown markers
+        if ( substr( $string, -3 ) === '```' ) {
+            $string = substr( $string, 0, -3 );
+        }
+        
+        // Sanitize control characters that break JSON parsing
+        // Replace literal newlines/tabs inside strings with escaped versions
+        $string = preg_replace( '/[\x00-\x1F\x7F]/u', '', $string );
+        
         return trim( $string );
     }
 }
