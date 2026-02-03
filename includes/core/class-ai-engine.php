@@ -50,13 +50,32 @@ class Levelynk_AI_Engine {
      * Initialize the configured service.
      */
     private function init_service() {
-        // In the future, get this from settings/options
-        $provider = 'openai';
-        $api_key  = defined( 'LEVELYNK_OPENAI_KEY' ) ? LEVELYNK_OPENAI_KEY : '';
+        // Check for provider preference (can be set via filter or constant)
+        $preferred_provider = apply_filters( 'levelynk_ai_provider', 'auto' );
+        
+        $openai_key = defined( 'LEVELYNK_OPENAI_KEY' ) ? LEVELYNK_OPENAI_KEY : '';
+        $google_key = defined( 'LEVELYNK_GOOGLE_KEY' ) ? LEVELYNK_GOOGLE_KEY : '';
 
-        if ( 'openai' === $provider && ! empty( $api_key ) ) {
+        // Auto-select based on available keys
+        if ( 'auto' === $preferred_provider ) {
+            if ( ! empty( $google_key ) ) {
+                $preferred_provider = 'google';
+            } elseif ( ! empty( $openai_key ) ) {
+                $preferred_provider = 'openai';
+            }
+        }
+
+        // Initialize the selected provider
+        if ( 'google' === $preferred_provider && ! empty( $google_key ) ) {
+            require_once LEVELYNK_DIR . '/includes/core/services/class-google-service.php';
+            $this->service = new Levelynk_Google_Service( $google_key );
+            error_log( 'Levelynk AI: Using Google Gemini provider' );
+        } elseif ( 'openai' === $preferred_provider && ! empty( $openai_key ) ) {
             require_once LEVELYNK_DIR . '/includes/core/services/class-openai-service.php';
-            $this->service = new Levelynk_Open_AI_Service( $api_key );
+            $this->service = new Levelynk_Open_AI_Service( $openai_key );
+            error_log( 'Levelynk AI: Using OpenAI provider' );
+        } else {
+            error_log( 'Levelynk AI: No provider configured. Google key: ' . ( ! empty( $google_key ) ? 'SET' : 'NOT SET' ) . ', OpenAI key: ' . ( ! empty( $openai_key ) ? 'SET' : 'NOT SET' ) );
         }
     }
 

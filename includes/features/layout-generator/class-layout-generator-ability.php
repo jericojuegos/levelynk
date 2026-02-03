@@ -102,7 +102,6 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
         Allowed blocks: core/paragraph, core/heading, core/image, core/cover, core/columns, core/group, core/buttons.";
 
         $response = $service->generate_text( $system_prompt . "\nUser: " . $prompt, array(
-            'model'       => 'gpt-4o-mini',
             'temperature' => 0.7,
         ) );
 

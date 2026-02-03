@@ -98,6 +98,10 @@ class Levelynk_Theme {
             require_once LEVELYNK_DIR . '/includes/features/content-moderation/class-moderation-queue-page.php';
             Levelynk_Moderation_Queue_Page::get_instance();
         }
+
+        // Layout Generator UI (Sprint 2) - Load outside is_admin to register REST routes
+        require_once LEVELYNK_DIR . '/includes/features/ai-layout/class-layout-generator-ui.php';
+        // Levelynk_Layout_Generator_UI::get_instance() is called in the file
     }
 
     /**

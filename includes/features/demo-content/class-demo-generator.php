@@ -71,7 +71,6 @@ class Levelynk_Demo_Generator {
         Make the content realistic and relevant to the topic. Limit content to 3 paragraphs per item. Return ONLY valid JSON.";
 
         $response = $service->generate_text( $prompt, array(
-            'model' => 'gpt-4o-mini',
             'temperature' => 0.7,
         ) );
 

@@ -66,8 +66,9 @@
 - [x] Create provider adapters:
   - `class-openai-adapter.php`
   - `class-anthropic-adapter.php` (Deferred)
-  - `class-google-adapter.php` (Deferred)
+  - `class-google-adapter.php` ✅
 - [x] Implement API key encryption (Via constants for now)
+- [x] Add provider selection logic (Auto-selects based on available keys)
 - [x] Add rate limiting system (TODO in usage layer)
 - [x] Create response caching layer (TODO in usage layer)
 

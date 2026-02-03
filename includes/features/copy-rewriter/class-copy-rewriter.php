@@ -32,7 +32,6 @@ class Levelynk_Copy_Rewriter {
         $service = $ai_engine->get_service();
 
         $response = $service->generate_text( $prompt, array(
-            'model' => 'gpt-4o-mini',
             'temperature' => 0.7,
         ) );
 
