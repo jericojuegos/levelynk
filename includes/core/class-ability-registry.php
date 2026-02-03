@@ -59,21 +59,18 @@ class Levelynk_Ability_Registry {
         wp_register_ability_category( 'ai', array(
             'label'       => __( 'AI Intelligence', 'levelynk' ),
             'description' => __( 'Features powered by Artificial Intelligence.', 'levelynk' ),
-            'icon'        => 'superhero',
         ) );
 
         // Content Operations
         wp_register_ability_category( 'content', array(
             'label'       => __( 'Content & Editorial', 'levelynk' ),
             'description' => __( 'Tools for content creation and management.', 'levelynk' ),
-            'icon'        => 'edit',
         ) );
 
         // Social / BuddyPress
         wp_register_ability_category( 'social', array(
             'label'       => __( 'Social & Community', 'levelynk' ),
             'description' => __( 'Community interaction and moderation tools.', 'levelynk' ),
-            'icon'        => 'groups',
         ) );
     }
 }
