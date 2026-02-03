@@ -75,6 +75,30 @@ class Levelynk_Content_Moderation_Ability extends Levelynk_Base_Ability {
              return new WP_Error( 'ai_not_ready', __( 'AI Engine not ready.', 'levelynk' ) );
         }
 
-        return $ai_engine->get_service()->moderate_content( $data['content'] );
+        $result = $ai_engine->get_service()->moderate_content( $data['content'] );
+
+        if ( is_wp_error( $result ) ) {
+            return $result;
+        }
+
+        // Parse OpenAI Response
+        $raw_results = isset( $result['results'][0] ) ? $result['results'][0] : null;
+
+        if ( ! $raw_results ) {
+             return new WP_Error( 'invalid_response', __( 'Invalid response from AI service.', 'levelynk' ) );
+        }
+
+        // Calculate highest score
+        $max_score = 0;
+        if ( isset( $raw_results['category_scores'] ) && is_array( $raw_results['category_scores'] ) ) {
+            $max_score = max( $raw_results['category_scores'] );
+        }
+
+        return array(
+            'flagged'    => isset( $raw_results['flagged'] ) ? (bool) $raw_results['flagged'] : false,
+            'categories' => isset( $raw_results['categories'] ) ? $raw_results['categories'] : array(),
+            'score'      => $max_score,
+            'raw'        => $raw_results, // Optional: keep raw for debugging
+        );
     }
 }

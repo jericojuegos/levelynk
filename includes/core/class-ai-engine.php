@@ -80,4 +80,13 @@ class Levelynk_AI_Engine {
         }
         return $this->service;
     }
+
+    /**
+     * Set Service (for testing).
+     *
+     * @param Levelynk_AI_Service_Interface $service Service instance.
+     */
+    public function set_service( $service ) {
+        $this->service = $service;
+    }
 }

@@ -26,30 +26,45 @@ class Test_Content_Moderation extends WP_UnitTestCase {
      * Test Moderation Logic (Mocked).
      */
     public function test_moderation_execution() {
-        // Mock the AI Engine or assume it returns a specific structure?
-        // Ideally we should mock the service.
-        // For MVP, we might inspect if it calls the service.
-        
+        // 1. Mock the Service
+        $mock_service = $this->getMockBuilder( 'Levelynk_Open_AI_Service' )
+                             ->setMethods( array( 'moderate_content' ) )
+                             ->disableOriginalConstructor()
+                             ->getMock();
+
+        // 2. Define Mock Response (Raw OpenAI format)
+        $raw_response = array(
+            'id' => 'modr-12345',
+            'model' => 'text-moderation-007',
+            'results' => array(
+                array(
+                    'flagged' => true,
+                    'categories' => array(
+                        'hate' => true,
+                        'sexual' => false,
+                    ),
+                    'category_scores' => array(
+                        'hate' => 0.95,
+                        'sexual' => 0.01,
+                    ),
+                ),
+            ),
+        );
+
+        $mock_service->method( 'moderate_content' )
+                     ->willReturn( $raw_results = $raw_response );
+
+        // 3. Inject Mock into Engine
+        Levelynk_AI_Engine::get_instance()->set_service( $mock_service );
+
+        // 4. Test Ability
         $ability = wp_get_ability( 'levelynk/moderate-content' );
-        
-        // Test with empty content (should error)
-        $result_empty = $ability->execute( array( 'content' => '' ) );
-        $this->assertWPError( $result_empty );
-        $this->assertEquals( 'missing_content', $result_empty->get_error_code() );
-        
-        // Test with content
-        // Note: Without a real API key or mock, this might fail or hit the API.
-        // We should check if engine is ready.
-        $engine = Levelynk_AI_Engine::get_instance();
-        if ( ! $engine->is_ready() ) {
-            $result = $ability->execute( array( 'content' => 'Test content' ) );
-            $this->assertWPError( $result );
-            $this->assertEquals( 'ai_not_ready', $result->get_error_code() );
-        } else {
-             // If ready (API key set), it might actually call OpenAI.
-             // We can mark skipped if we don't want to burn credits in unit tests, 
-             // or assertion depends on response.
-             $this->markTestSkipped( 'AI Engine is ready, but we are skipping actual API call in unit test.' );
-        }
+        $result = $ability->execute( array( 'content' => 'I hate everything.' ) );
+
+        // 5. Assertions
+        $this->assertNotWPError( $result );
+        $this->assertTrue( $result['flagged'] );
+        $this->assertEquals( 0.95, $result['score'] );
+        $this->assertTrue( $result['categories']['hate'] );
     }
 }
