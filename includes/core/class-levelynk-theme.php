@@ -101,6 +101,9 @@ class Levelynk_Theme {
         // Content Moderation (Phase 1 MVP)
         require_once LEVELYNK_DIR . '/includes/features/content-moderation/class-content-moderation-ability.php';
         new Levelynk_Content_Moderation_Ability();
+        
+        require_once LEVELYNK_DIR . '/includes/features/content-moderation/class-content-moderation-integration.php';
+        Levelynk_Content_Moderation_Integration::get_instance();
     }
 
     /**

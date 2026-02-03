@@ -222,15 +222,14 @@
 **Estimated Time:** 10-12 hours  
 **Actual Time:** ~12 hours
 
-
 ---
 
-### 8. Content Moderation System
-- [ ] Create `includes/features/content-moderation/`
-- [ ] Implement `class-content-moderator.php`
-  - Toxic content detection
-  - NSFW image filtering
-  - Spam detection
+### 8. Content Moderation
+- [x] **Create Ability:** `levelynk/moderate-content`
+- [x] **Implement Logic:** Parse OpenAI response in Ability
+- [x] **Unit Tests:** Verified with Mock Service
+- [ ] **Admin Queue UI:** Create admin page to view flagged content
+- [x] **Integration:** Hook into BuddyPress `bp_activity_before_save`
 - [ ] Implement `class-moderation-queue.php`
   - Admin queue interface
   - Auto-actions (flag/hold/delete)
