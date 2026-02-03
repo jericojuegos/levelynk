@@ -225,6 +225,80 @@
 
 ---
 
+### Sprint 2.5: AI Layout Generator 2.0 ⭐ (V0-Style Enhancement)
+
+**Goal:** Transform the basic layout generator into a V0/Lovable-quality AI page builder.
+
+#### Phase 1: Enhanced Prompting (Quick Win) — Week 1
+
+##### 1. Theme Context Injection
+- [ ] Create `includes/features/layout-generator/class-theme-context.php`
+  - Extract colors from `theme.json` (`settings.color.palette`)
+  - Extract fonts from `theme.json` (`settings.typography.fontFamilies`)
+  - Extract spacing presets (`settings.spacing`)
+- [ ] Update `class-layout-generator-ability.php`
+  - Inject theme context into AI system prompt
+  - Format as structured examples: "Use color 'primary' for buttons, 'contrast' for backgrounds"
+
+**Files to modify:**
+- `includes/features/layout-generator/class-layout-generator-ability.php`
+- Create: `includes/features/layout-generator/class-theme-context.php`
+
+##### 2. Few-Shot Learning with Pattern Examples
+- [ ] Create `includes/features/layout-generator/patterns/` directory
+- [ ] Create example pattern files:
+  - `hero-pattern.json` - Dark cover with heading, paragraph, button
+  - `features-pattern.json` - 3-column layout with icons
+  - `pricing-pattern.json` - 2-column pricing table
+  - `cta-pattern.json` - Simple call-to-action section
+- [ ] Load patterns into system prompt as examples
+- [ ] Update prompt template with few-shot examples
+
+**Files to create:**
+- `includes/features/layout-generator/patterns/hero-pattern.json`
+- `includes/features/layout-generator/patterns/features-pattern.json`
+- `includes/features/layout-generator/patterns/pricing-pattern.json`
+- `includes/features/layout-generator/patterns/cta-pattern.json`
+
+##### 3. Page Context Awareness
+- [ ] Pass current page context to AI
+  - Page title and slug
+  - Existing block types on page
+  - Post type (page, post, landing page)
+- [ ] Update React component to send context
+- [ ] Add "Page Type" dropdown in UI (Landing, About, Contact, etc.)
+
+**Files to modify:**
+- `src/components/LayoutGenerator/LayoutGenerator.jsx`
+- `includes/features/ai-layout/class-layout-generator-ui.php`
+- `includes/features/layout-generator/class-layout-generator-ability.php`
+
+##### 4. Real Content Generation
+- [ ] Update system prompt to generate `content` instead of `placeholder`
+- [ ] Add business context input field in UI
+  - "What is your business?" input
+  - Pass to AI for contextual content
+- [ ] Ensure all text blocks use `content` or `innerContent` attributes
+
+**Files to modify:**
+- `includes/features/layout-generator/class-layout-generator-ability.php`
+- `src/components/LayoutGenerator/LayoutGenerator.jsx`
+
+**Owner:** Developer  
+**Priority:** P0 (Next Sprint)  
+**Estimated Time:** 8-12 hours
+
+---
+
+#### Phase 2-4: Future Enhancements (Deferred)
+- [ ] Live Preview (Phase 2)
+- [ ] Iterative Refinement (Phase 3)
+- [ ] Smart Content & Patterns (Phase 4)
+
+See ROADMAP.md for full details.
+
+---
+
 ### 8. Content Moderation
 - [x] **Create Ability:** `levelynk/moderate-content`
 - [x] **Implement Logic:** Parse OpenAI response in Ability

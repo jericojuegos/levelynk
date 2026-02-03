@@ -75,6 +75,57 @@ Levelynk Ecosystem:
   - Block toolbar integration (Deferred)
   - **Register as Ability** 🆕
 
+#### Sprint 2.5: AI Layout Generator 2.0 ⭐ (V0-Style Enhancement)
+**Goal:** Transform basic layout generator into a V0/Lovable-quality AI builder
+**Inspiration:** Lovable, Bolt.new, V0 by Vercel
+
+##### Phase 1: Enhanced Prompting (Quick Win) — 1 Week
+- [ ] **Inject theme.json context** into AI prompts
+  - Extract colors, fonts, spacing from `theme.json`
+  - Pass as system context to Gemini
+- [ ] **Few-shot learning** with block pattern examples
+  - Provide 3-5 example patterns in system prompt
+  - Include "Hero", "Features", "Pricing", "CTA" examples
+- [ ] **Page context awareness**
+  - Detect page type (Landing, About, Contact, etc.)
+  - Pass existing blocks as context
+- [ ] **Real content generation** (not placeholders)
+  - Generate actual text, not `placeholder` attributes
+  - Use `innerContent` or `content` for text blocks
+
+##### Phase 2: Live Preview — 2 Weeks
+- [ ] **Preview iframe** before inserting blocks
+  - Render blocks in sandboxed iframe
+  - Show "Preview" button alongside "Insert"
+- [ ] **Block structure tree view**
+  - Collapsible tree showing generated structure
+  - Visual feedback on block hierarchy
+- [ ] **Before/After comparison**
+  - Show current page vs. with new blocks
+
+##### Phase 3: Iterative Refinement (V0-Style) — 2-3 Weeks
+- [ ] **Conversation history**
+  - Remember previous generations in session
+  - Context-aware follow-up prompts
+- [ ] **Modification prompts**
+  - "Make the header bigger"
+  - "Change to a 3-column layout"
+  - "Use brand colors"
+- [ ] **Inline block editing via AI**
+  - Select a block → "Rewrite this heading"
+  - Block-level refinement
+
+##### Phase 4: Smart Content & Patterns — 2 Weeks
+- [ ] **Curated pattern library**
+  - 20+ proven block patterns as training examples
+  - Categorized by section type
+- [ ] **Save as reusable pattern**
+  - Save generated layouts to pattern library
+  - User-created pattern collection
+- [ ] **AI image suggestions**
+  - Unsplash integration for placeholder images
+  - Optional DALL-E generation
+
 #### Month 3: Social & Moderation
 - [ ] Content moderation system
   - Toxic content detection
