@@ -48,8 +48,19 @@ class Levelynk_Theme {
      */
     private function setup_hooks() {
         add_action( 'after_setup_theme', array( $this, 'theme_setup' ) );
+        add_action( 'init', array( $this, 'init_abilities_api' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
         add_action( 'widgets_init', array( $this, 'register_sidebars' ) );
+    }
+
+    /**
+     * Initialize Abilities API.
+     */
+    public function init_abilities_api() {
+        if ( function_exists( 'wp_register_ability' ) ) {
+            do_action( 'wp_abilities_api_categories_init' );
+            do_action( 'wp_abilities_api_init' );
+        }
     }
 
     /**
@@ -86,6 +97,10 @@ class Levelynk_Theme {
         
         require_once LEVELYNK_DIR . '/includes/features/semantic-search/class-semantic-search-ability.php';
         new Levelynk_Semantic_Search_Ability();
+
+        // Content Moderation (Phase 1 MVP)
+        require_once LEVELYNK_DIR . '/includes/features/content-moderation/class-content-moderation-ability.php';
+        new Levelynk_Content_Moderation_Ability();
     }
 
     /**
