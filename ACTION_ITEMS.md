@@ -290,12 +290,141 @@
 
 ---
 
-#### Phase 2-4: Future Enhancements (Deferred)
-- [ ] Live Preview (Phase 2)
-- [ ] Iterative Refinement (Phase 3)
-- [ ] Smart Content & Patterns (Phase 4)
+#### Phase 2: Live Preview (Deferred)
+- [ ] Preview iframe before inserting blocks
+- [ ] Block structure tree view
+- [ ] Before/After comparison
 
 See ROADMAP.md for full details.
+
+---
+
+#### Phase 3: Iterative Refinement (Deferred)
+- [ ] Conversation history
+- [ ] Modification prompts ("Make the header bigger")
+- [ ] Inline block editing via AI
+
+See ROADMAP.md for full details.
+
+---
+
+#### Phase 4: Smart Content & Patterns (Deferred)
+- [ ] Curated pattern library (20+ patterns)
+- [ ] Save as reusable pattern
+- [ ] AI image suggestions (Unsplash integration)
+
+See ROADMAP.md for full details.
+
+---
+
+#### Phase 5: AI Image Generation (Future) — 2-3 Weeks
+
+##### 1. Image Generation Integration
+- [ ] Create `includes/features/layout-generator/class-ai-image-generator.php`
+  - Support multiple providers (Hugging Face, DALL-E, Imagen)
+  - Provider interface for extensibility
+- [ ] Add Hugging Face adapter (FREE tier for development)
+  - Stable Diffusion XL model
+  - ~1000 images/month free tier
+- [ ] Add DALL-E 3 adapter (paid tier)
+  - $0.040 per image
+  - Higher quality output
+
+**Files to create:**
+- `includes/features/layout-generator/class-ai-image-generator.php`
+- `includes/features/layout-generator/adapters/class-huggingface-adapter.php`
+- `includes/features/layout-generator/adapters/class-dalle-adapter.php`
+
+##### 2. WordPress Media Library Integration
+- [ ] Auto-upload generated images to Media Library
+- [ ] Attach images to posts/pages automatically
+- [ ] Generate proper alt text from AI context
+- [ ] Handle image optimization (resize, compress)
+
+**Files to modify:**
+- `includes/features/layout-generator/class-layout-generator-ability.php`
+
+##### 3. Contextual Image Prompts
+- [ ] Extract image needs from layout description
+  - Detect when user mentions visual elements
+  - Example: "coffee shop hero" → "cozy coffee shop interior"
+- [ ] Generate prompts based on business context
+- [ ] Support multiple images per layout
+- [ ] Add image style preferences (photographic, illustration, etc.)
+
+**Files to modify:**
+- `includes/features/layout-generator/class-layout-generator-ability.php`
+
+##### 4. Cost Control & Settings
+- [ ] Add settings page for image generation
+  - Enable/disable feature
+  - Choose provider (Hugging Face vs DALL-E)
+  - Set usage limits per user/site
+- [ ] Usage tracking and analytics
+- [ ] Admin notifications for quota limits
+
+**Files to create:**
+- `includes/features/layout-generator/class-image-settings-page.php`
+
+**Owner:** Developer  
+**Priority:** P2 (Future Enhancement)  
+**Estimated Time:** 16-20 hours
+
+---
+
+#### Phase 6: OpenClaw Agent Mode (Stretch Goal) — 3-4 Weeks
+
+##### 1. Multi-Provider Architecture
+- [ ] Add generation mode toggle in UI
+  - "Quick Mode" (single-shot Gemini/OpenAI)
+  - "Power Mode" (multi-step OpenClaw agent)
+- [ ] Update React component with mode selector
+- [ ] Pass mode preference to backend
+
+**Files to modify:**
+- `src/components/LayoutGenerator/LayoutGenerator.jsx`
+- `includes/features/layout-generator/class-layout-generator-ability.php`
+
+##### 2. OpenClaw Integration
+- [ ] Research OpenClaw API requirements
+  - Self-hosted vs hosted options
+  - Authentication and setup
+  - Cost structure analysis
+- [ ] Create `includes/core/services/class-openclaw-service.php`
+  - Implement AI_Provider_Interface
+  - Multi-step task execution
+  - Tool calling support
+- [ ] Create `Levelynk_OpenClaw_Adapter` class
+  - Read theme.json via tools
+  - Validate JSON output
+  - Self-correction on errors
+
+**Files to create:**
+- `includes/core/services/class-openclaw-service.php`
+- `includes/features/layout-generator/class-openclaw-adapter.php`
+
+##### 3. Multi-Step Validation Flow
+- [ ] Implement agent workflow:
+  1. Read theme.json for design tokens
+  2. Generate initial layout JSON
+  3. Validate structure
+  4. Fix errors automatically
+  5. Return polished result
+- [ ] Add retry logic for failed generations
+- [ ] Log agent steps for debugging
+
+**Files to modify:**
+- `includes/features/layout-generator/class-layout-generator-ability.php`
+
+##### 4. Cost/Performance Analysis
+- [ ] Compare costs: Quick Mode vs Power Mode
+- [ ] Benchmark generation time
+- [ ] Success rate comparison
+- [ ] Document tradeoffs in admin UI
+
+**Owner:** Developer  
+**Priority:** P3 (Stretch Goal)  
+**Estimated Time:** 24-32 hours
 
 ---
 
