@@ -150,6 +150,16 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
         $prompt .= "5. Reference colors with: `var:preset|color|{slug}` or use preset names like `backgroundColor: 'primary'`\n";
         $prompt .= "6. Reference spacing with: `var:preset|spacing|{slug}`\n\n";
 
+        // Image Handling Rules (Temporary - until AI image generation is implemented)
+        $prompt .= "## Image Handling Rules\n";
+        $prompt .= "IMPORTANT: Do NOT use background images in core/cover blocks.\n";
+        $prompt .= "Instead, use one of these approaches:\n";
+        $prompt .= "1. Use `overlayColor` with a theme color (e.g., 'primary', 'contrast')\n";
+        $prompt .= "2. Use `gradient` attribute with theme gradients (e.g., 'dark-gradient', 'primary-gradient')\n";
+        $prompt .= "3. Use solid `backgroundColor` from theme colors\n";
+        $prompt .= "DO NOT set `url` attribute in cover blocks - leave it empty or omit it entirely.\n";
+        $prompt .= "Example: Use `overlayColor: 'contrast'` instead of `url: 'https://...'`\n\n";
+
         // Allowed Blocks
         $prompt .= "## Allowed Blocks\n";
         $prompt .= "Only use these stable WordPress core blocks:\n";

@@ -126,6 +126,38 @@ Levelynk Ecosystem:
   - Unsplash integration for placeholder images
   - Optional DALL-E generation
 
+##### Phase 5: AI Image Generation (Future) — 2-3 Weeks
+- [ ] **Image generation integration**
+  - Create `Levelynk_AI_Image_Generator` class
+  - Support multiple providers (Hugging Face, DALL-E, Imagen)
+  - **Free tier option**: Hugging Face Stable Diffusion for development
+- [ ] **WordPress Media Library integration**
+  - Auto-upload generated images to Media Library
+  - Attach to posts/pages automatically
+- [ ] **Contextual image prompts**
+  - Extract image needs from layout description
+  - Generate prompts based on business context
+  - Example: "Coffee shop hero" → "Cozy coffee shop interior, warm lighting"
+- [ ] **Cost control & limits**
+  - Usage tracking per user/site
+  - Optional feature toggle in settings
+  - Free tier: Hugging Face (~1000 images/month)
+  - Paid tier: DALL-E 3 ($0.040/image)
+
+##### Phase 6: OpenClaw Agent Mode (Stretch Goal) — 3-4 Weeks
+- [ ] **Multi-provider architecture**
+  - Add "Power Mode" toggle in UI
+  - Quick Mode: Single-shot Gemini/OpenAI
+  - Power Mode: Multi-step OpenClaw agent
+- [ ] **OpenClaw integration**
+  - Create `Levelynk_OpenClaw_Adapter` class
+  - Multi-step validation and self-correction
+  - Tool calling: Read theme files, validate JSON
+- [ ] **Research & cost analysis**
+  - OpenClaw API requirements
+  - Cost/performance tradeoffs
+  - Self-hosted vs hosted options
+
 #### Month 3: Social & Moderation
 - [ ] Content moderation system
   - Toxic content detection
