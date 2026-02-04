@@ -53,6 +53,16 @@
                     "slug": "error",
                     "color": "#dc3545",
                     "name": "Error"
+                },
+                {
+                    "slug": "black",
+                    "color": "#000000",
+                    "name": "Black"
+                },
+                {
+                    "slug": "white",
+                    "color": "#ffffff",
+                    "name": "White"
                 }
             ],
             "gradients": [
