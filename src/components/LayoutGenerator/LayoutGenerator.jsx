@@ -1,10 +1,13 @@
 
+
 import React, { useState } from 'react';
 import apiFetch from '@wordpress/api-fetch';
 import { Button, TextareaControl, TextControl, SelectControl, Spinner, Panel, PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { useDispatch } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
+import { PreviewModal } from './PreviewModal';
+import { createPreviewHTML } from './blockSerializer';
 
 export const LayoutGenerator = () => {
     const [prompt, setPrompt] = useState('');
@@ -13,6 +16,7 @@ export const LayoutGenerator = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [result, setResult] = useState(null);
     const [error, setError] = useState(null);
+    const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
     const { insertBlocks } = useDispatch('core/block-editor');
 
@@ -155,6 +159,12 @@ export const LayoutGenerator = () => {
                     <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
                         <Button
                             isPrimary
+                            onClick={() => setIsPreviewOpen(true)}
+                        >
+                            {__('Preview', 'levelynk')}
+                        </Button>
+                        <Button
+                            isSecondary
                             onClick={handleInsertBlocks}
                         >
                             {__('Insert Blocks', 'levelynk')}
@@ -183,6 +193,15 @@ export const LayoutGenerator = () => {
                             {JSON.stringify(result, null, 2)}
                         </pre>
                     </details>
+
+                    {/* Preview Modal */}
+                    <PreviewModal
+                        isOpen={isPreviewOpen}
+                        onClose={() => setIsPreviewOpen(false)}
+                        onInsert={handleInsertBlocks}
+                        previewHTML={createPreviewHTML(result.blocks || [])}
+                        blocks={result.blocks || []}
+                    />
                 </div>
             )}
         </div>
