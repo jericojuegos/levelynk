@@ -25,14 +25,15 @@ export const PreviewModal = ({ isOpen, onClose, onInsert, previewHTML, blocks })
             className="levelynk-preview-modal"
             style={{ maxWidth: '90vw', width: '1200px' }}
         >
-            <div className="preview-modal-content">
+            <div className="preview-modal-content" style={{ display: 'flex', flexDirection: 'column', height: '70vh', minHeight: '500px' }}>
                 {/* Preview Iframe */}
-                <div className="preview-iframe-container">
+                <div className="preview-iframe-container" style={{ flex: 1, position: 'relative', minHeight: '400px', border: '1px solid #ddd' }}>
                     <iframe
                         title={__('Layout Preview', 'levelynk')}
                         srcDoc={previewHTML}
                         className="preview-iframe"
                         sandbox="allow-same-origin"
+                        style={{ width: '100%', height: '100%', border: 'none', position: 'absolute', top: 0, left: 0 }}
                     />
                 </div>
 

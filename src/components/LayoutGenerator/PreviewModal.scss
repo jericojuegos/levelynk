@@ -1,38 +1,51 @@
-.levelynk-preview-modal {
-    .components-modal__content {
-        padding: 0;
-        margin: 0;
-    }
+/* Global override for the modal content wrapper */
+.levelynk-preview-modal .components-modal__content {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: 90vh;
+    /* Ensure it fits in viewport */
+}
 
-    .preview-modal-content {
-        display: flex;
-        flex-direction: column;
-        height: 70vh;
-        min-height: 500px;
-    }
+.preview-modal-content {
+    display: flex;
+    flex-direction: column;
+    /* Force a fixed height relative to viewport */
+    height: 70vh;
+    min-height: 500px;
+    width: 100%;
+    background: #f0f0f0;
+}
 
-    .preview-iframe-container {
-        flex: 1;
-        overflow: hidden;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        margin: 16px;
-        background: #fff;
-    }
+.preview-iframe-container {
+    flex: 1;
+    overflow: hidden;
+    border-bottom: 1px solid #ddd;
+    background: #fff;
+    position: relative;
+    /* Ensure container has dimensions */
+    min-height: 400px;
+}
 
-    .preview-iframe {
-        width: 100%;
-        height: 100%;
-        border: none;
-        display: block;
-    }
+.preview-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
 
-    .preview-modal-actions {
-        display: flex;
-        gap: 12px;
-        padding: 16px;
-        border-top: 1px solid #ddd;
-        background: #f9f9f9;
-        justify-content: flex-end;
-    }
+.preview-modal-actions {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: #fff;
+    justify-content: flex-end;
+    border-top: 1px solid #e0e0e0;
+    /* Ensure actions don't shrink */
+    flex-shrink: 0;
 }
