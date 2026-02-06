@@ -14,7 +14,14 @@
  * @returns {string} HTML string
  */
 export const serializeBlock = (block) => {
-    const { blockName, attrs = {}, innerBlocks = [] } = block;
+    // Normalize block data
+    const blockName = block.blockName || block.type;
+    const attrs = block.attrs || block.attributes || {};
+    const innerBlocks = block.innerBlocks || [];
+
+    if (!blockName) {
+        return '';
+    }
 
     // Handle different block types
     switch (blockName) {
@@ -174,18 +181,33 @@ function serializeGroup(attrs, innerBlocks) {
 }
 
 function serializeCover(attrs, innerBlocks) {
-    const { overlayColor, backgroundColor, dimRatio = 50, minHeight, align } = attrs;
-    const classes = ['wp-block-cover'];
-    const styles = [];
+    const { overlayColor, backgroundColor, dimRatio = 50, minHeight, align, isDark = true } = attrs;
+    const coverClasses = ['wp-block-cover'];
+    const backgroundClasses = ['wp-block-cover__background'];
+    const coverStyles = [];
 
-    if (align) classes.push(`align${align}`);
-    if (minHeight) styles.push(`min-height:${minHeight}px`);
-    if (overlayColor) classes.push(`has-${overlayColor}-background-color`);
-    if (backgroundColor) classes.push(`has-${backgroundColor}-background-color`);
+    // Apply alignment to cover container
+    if (align) coverClasses.push(`align${align}`);
+    if (minHeight) coverStyles.push(`min-height:${minHeight}px`);
+    if (isDark) coverClasses.push('is-light'); // WordPress uses 'is-light' when isDark is true
+
+    // Apply overlay color to the background span, not the container
+    if (overlayColor) {
+        backgroundClasses.push(`has-${overlayColor}-background-color`);
+        backgroundClasses.push(`has-background-dim-${dimRatio}`);
+    } else if (backgroundColor) {
+        backgroundClasses.push(`has-${backgroundColor}-background-color`);
+        backgroundClasses.push(`has-background-dim-${dimRatio}`);
+    } else {
+        backgroundClasses.push(`has-background-dim-${dimRatio}`);
+    }
+
+    // Add inline opacity to ensure preview accuracy
+    const opacity = dimRatio / 100;
 
     return `
-        <div class="${classes.join(' ')}" style="${styles.join(';')}">
-            <span aria-hidden="true" class="wp-block-cover__background has-background-dim-${dimRatio}"></span>
+        <div class="${coverClasses.join(' ')}" style="${coverStyles.join(';')}">
+            <span aria-hidden="true" class="${backgroundClasses.join(' ')}" style="opacity: ${opacity}"></span>
             <div class="wp-block-cover__inner-container">
                 ${serializeBlocks(innerBlocks)}
             </div>
@@ -308,26 +330,6 @@ function getPreviewStyles() {
         .has-x-large-font-size { font-size: 1.5rem; }
         .has-xx-large-font-size { font-size: 2.5rem; }
 
-        /* Theme Colors */
-        .has-primary-color { color: #0073aa; }
-        .has-primary-background-color { background-color: #0073aa; }
-        .has-secondary-color { color: #23282d; }
-        .has-secondary-background-color { background-color: #23282d; }
-        .has-accent-color { color: #ffc107; }
-        .has-accent-background-color { background-color: #ffc107; }
-        .has-contrast-color { color: #1a1a1a; }
-        .has-contrast-background-color { background-color: #1a1a1a; }
-        .has-base-color { color: #ffffff; }
-        .has-base-background-color { background-color: #ffffff; }
-        .has-light-gray-color { color: #f5f5f5; }
-        .has-light-gray-background-color { background-color: #f5f5f5; }
-        .has-dark-gray-color { color: #333333; }
-        .has-dark-gray-background-color { background-color: #333333; }
-        .has-black-color { color: #000000; }
-        .has-black-background-color { background-color: #000000; }
-        .has-white-color { color: #ffffff; }
-        .has-white-background-color { background-color: #ffffff; }
-
         /* Buttons */
         .wp-block-buttons {
             display: flex;
@@ -342,7 +344,7 @@ function getPreviewStyles() {
         .wp-block-button__link {
             display: inline-block;
             padding: 0.75rem 1.5rem;
-            background-color: #0073aa;
+            background-color: #0073aa; /* Default Primary */
             color: #ffffff;
             text-decoration: none;
             border-radius: 4px;
@@ -363,6 +365,7 @@ function getPreviewStyles() {
             justify-content: center;
             padding: 2rem;
             color: #ffffff;
+            background-color: #000000; /* Match WP Editor default */
         }
 
         .wp-block-cover__background {
@@ -422,5 +425,25 @@ function getPreviewStyles() {
         .wp-block-list li {
             margin-bottom: 0.5rem;
         }
+
+        /* Theme Colors - Must be last to override component defaults */
+        .has-primary-color { color: #0073aa !important; }
+        .has-primary-background-color { background-color: #0073aa !important; }
+        .has-secondary-color { color: #23282d !important; }
+        .has-secondary-background-color { background-color: #23282d !important; }
+        .has-accent-color { color: #ffc107 !important; }
+        .has-accent-background-color { background-color: #ffc107 !important; }
+        .has-contrast-color { color: #1a1a1a !important; }
+        .has-contrast-background-color { background-color: #1a1a1a !important; }
+        .has-base-color { color: #ffffff !important; }
+        .has-base-background-color { background-color: #ffffff !important; }
+        .has-light-gray-color { color: #f5f5f5 !important; }
+        .has-light-gray-background-color { background-color: #f5f5f5 !important; }
+        .has-dark-gray-color { color: #333333 !important; }
+        .has-dark-gray-background-color { background-color: #333333 !important; }
+        .has-black-color { color: #000000 !important; }
+        .has-black-background-color { background-color: #000000 !important; }
+        .has-white-color { color: #ffffff !important; }
+        .has-white-background-color { background-color: #ffffff !important; }
     `;
 }

@@ -154,11 +154,11 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
         $prompt .= "## Image Handling Rules\n";
         $prompt .= "IMPORTANT: Do NOT use background images in core/cover blocks.\n";
         $prompt .= "Instead, use one of these approaches:\n";
-        $prompt .= "1. Use `overlayColor` with a theme color (e.g., 'primary', 'contrast')\n";
-        $prompt .= "2. Use `gradient` attribute with theme gradients (e.g., 'dark-gradient', 'primary-gradient')\n";
+        $prompt .= "1. Use `overlayColor` with a theme color (e.g., 'primary', 'contrast') AND set `dimRatio: 100` (for solid color)\n";
+        $prompt .= "2. Use `gradient` attribute with theme gradients (e.g., 'dark-gradient', 'primary-gradient') AND set `dimRatio: 100`\n";
         $prompt .= "3. Use solid `backgroundColor` from theme colors\n";
         $prompt .= "DO NOT set `url` attribute in cover blocks - leave it empty or omit it entirely.\n";
-        $prompt .= "Example: Use `overlayColor: 'contrast'` instead of `url: 'https://...'`\n\n";
+        $prompt .= "Example: Use `overlayColor: 'contrast', dimRatio: 100` instead of `url: 'https://...'`\n\n";
 
         // Allowed Blocks
         $prompt .= "## Allowed Blocks\n";
