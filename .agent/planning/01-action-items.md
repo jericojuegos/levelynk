@@ -260,17 +260,16 @@
 - `includes/features/layout-generator/patterns/pricing-pattern.json`
 - `includes/features/layout-generator/patterns/cta-pattern.json`
 
-##### 3. Page Context Awareness
-- [ ] Pass current page context to AI
+##### 3. Page Context Awareness ✅
+- [x] Pass current page context to AI
   - Page title and slug
   - Existing block types on page
   - Post type (page, post, landing page)
-- [ ] Update React component to send context
-- [ ] Add "Page Type" dropdown in UI (Landing, About, Contact, etc.)
+- [x] Update React component to send context
+- [x] Add "Page Type" dropdown in UI (Landing, About, Contact, etc.)
 
-**Files to modify:**
+**Files modified:**
 - `src/components/LayoutGenerator/LayoutGenerator.jsx`
-- `includes/features/ai-layout/class-layout-generator-ui.php`
 - `includes/features/layout-generator/class-layout-generator-ability.php`
 
 ##### 4. Real Content Generation

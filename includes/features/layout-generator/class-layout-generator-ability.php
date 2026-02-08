@@ -50,6 +50,17 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
                             'type'        => 'string',
                             'description' => __( 'Business description for contextual content.', 'levelynk' ),
                         ),
+                        'page_context' => array(
+                            'type'        => 'object',
+                            'description' => __( 'Current page context for smarter generation.', 'levelynk' ),
+                            'properties'  => array(
+                                'title'           => array( 'type' => 'string' ),
+                                'slug'            => array( 'type' => 'string' ),
+                                'post_type'       => array( 'type' => 'string' ),
+                                'existing_blocks' => array( 'type' => 'array' ),
+                                'block_count'     => array( 'type' => 'integer' ),
+                            ),
+                        ),
                     ),
                     'required'   => array( 'prompt' ),
                 ),
@@ -90,6 +101,16 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
         $prompt           = sanitize_text_field( $data['prompt'] );
         $context          = isset( $data['context'] ) ? sanitize_text_field( $data['context'] ) : 'landing';
         $business_context = isset( $data['business_context'] ) ? sanitize_text_field( $data['business_context'] ) : '';
+        
+        // Extract page context (title, slug, existing blocks, etc.)
+        $page_context = isset( $data['page_context'] ) ? $data['page_context'] : array();
+        $page_context = array(
+            'title'           => isset( $page_context['title'] ) ? sanitize_text_field( $page_context['title'] ) : '',
+            'slug'            => isset( $page_context['slug'] ) ? sanitize_text_field( $page_context['slug'] ) : '',
+            'post_type'       => isset( $page_context['post_type'] ) ? sanitize_text_field( $page_context['post_type'] ) : 'page',
+            'existing_blocks' => isset( $page_context['existing_blocks'] ) ? array_map( 'sanitize_text_field', (array) $page_context['existing_blocks'] ) : array(),
+            'block_count'     => isset( $page_context['block_count'] ) ? absint( $page_context['block_count'] ) : 0,
+        );
 
         // 2. Call AI Engine
         $ai_engine = Levelynk_AI_Engine::get_instance();
@@ -100,8 +121,8 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
 
         $service = $ai_engine->get_service();
         
-        // 3. Build Enhanced System Prompt
-        $system_prompt = $this->build_enhanced_prompt( $context, $business_context );
+        // 3. Build Enhanced System Prompt (now with page context)
+        $system_prompt = $this->build_enhanced_prompt( $context, $business_context, $page_context );
         $full_prompt   = $system_prompt . "\n\n## User Request\n" . $prompt;
 
         $response = $service->generate_text( $full_prompt, array(
@@ -130,16 +151,41 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
     /**
      * Build an enhanced system prompt with theme context and few-shot examples.
      *
-     * @param string $context         Page context type.
+     * @param string $context          Page context type.
      * @param string $business_context Business description.
+     * @param array  $page_context     Current page data (title, slug, existing blocks).
      * @return string Enhanced system prompt.
      */
-    private function build_enhanced_prompt( $context, $business_context = '' ) {
+    private function build_enhanced_prompt( $context, $business_context = '', $page_context = array() ) {
         $prompt = "You are an expert WordPress Block Pattern generator for the Levelynk theme.\n";
         $prompt .= "Your task is to create beautiful, production-ready page layouts using WordPress blocks.\n\n";
 
         // Inject Theme Context
         $prompt .= Levelynk_Theme_Context::get_ai_context() . "\n";
+
+        // Inject Page Context (NEW)
+        if ( ! empty( $page_context['title'] ) || ! empty( $page_context['existing_blocks'] ) ) {
+            $prompt .= "## Current Page Context\n";
+            
+            if ( ! empty( $page_context['title'] ) ) {
+                $prompt .= "- Page Title: \"{$page_context['title']}\"\n";
+            }
+            if ( ! empty( $page_context['slug'] ) ) {
+                $prompt .= "- Page Slug: {$page_context['slug']}\n";
+            }
+            if ( ! empty( $page_context['post_type'] ) ) {
+                $prompt .= "- Post Type: {$page_context['post_type']}\n";
+            }
+            if ( ! empty( $page_context['existing_blocks'] ) ) {
+                $blocks_list = implode( ', ', $page_context['existing_blocks'] );
+                $prompt .= "- Existing Blocks on Page: {$blocks_list}\n";
+                $prompt .= "- Block Count: {$page_context['block_count']}\n";
+            }
+            
+            $prompt .= "\nUse this context to generate content that fits naturally with the existing page. ";
+            $prompt .= "For example, if the title is 'About Us', generate content relevant to that page type. ";
+            $prompt .= "If there are already blocks on the page, consider their styles for visual consistency.\n\n";
+        }
 
         // Block Structure Rules
         $prompt .= "## Block Structure Rules\n";

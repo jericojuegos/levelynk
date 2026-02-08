@@ -1,13 +1,14 @@
 
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import apiFetch from '@wordpress/api-fetch';
 import { Button, TextareaControl, TextControl, SelectControl, Spinner, Panel, PanelBody } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { useDispatch } from '@wordpress/data';
+import { useDispatch, useSelect } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 import { PreviewModal } from './PreviewModal';
 import { createPreviewHTML } from './blockSerializer';
+
 
 export const LayoutGenerator = () => {
     const [prompt, setPrompt] = useState('');
@@ -19,6 +20,38 @@ export const LayoutGenerator = () => {
     const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
     const { insertBlocks } = useDispatch('core/block-editor');
+
+    // Extract page context from WordPress data stores
+    const pageContext = useSelect((select) => {
+        const editor = select('core/editor');
+        const blockEditor = select('core/block-editor');
+
+        // Get post attributes
+        const postTitle = editor?.getEditedPostAttribute('title') || '';
+        const postSlug = editor?.getEditedPostAttribute('slug') || '';
+        const postType = editor?.getCurrentPostType() || 'page';
+
+        // Get existing blocks and extract unique block types
+        const blocks = blockEditor?.getBlocks() || [];
+        const existingBlockTypes = [...new Set(
+            blocks.flatMap(block => {
+                const types = [block.name];
+                // Also get inner block types (one level deep)
+                if (block.innerBlocks?.length) {
+                    block.innerBlocks.forEach(inner => types.push(inner.name));
+                }
+                return types;
+            })
+        )];
+
+        return {
+            pageTitle: postTitle,
+            pageSlug: postSlug,
+            postType: postType,
+            existingBlockTypes: existingBlockTypes,
+            blockCount: blocks.length
+        };
+    }, []);
 
     const pageTypeOptions = [
         { label: __('Landing Page', 'levelynk'), value: 'landing' },
@@ -43,7 +76,15 @@ export const LayoutGenerator = () => {
                 data: {
                     prompt,
                     context: pageType,
-                    business_context: businessContext
+                    business_context: businessContext,
+                    // NEW: Page context data
+                    page_context: {
+                        title: pageContext.pageTitle,
+                        slug: pageContext.pageSlug,
+                        post_type: pageContext.postType,
+                        existing_blocks: pageContext.existingBlockTypes,
+                        block_count: pageContext.blockCount
+                    }
                 }
             });
 
