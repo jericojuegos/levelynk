@@ -42,6 +42,6 @@ trigger: always_on
   - If additional work is discovered, create a **NEW** task.
 
 ## 6. Roadmap Alignment
-- **Periodic Check:** At the end of every Sprint or major feature completion, cross-reference `ACTION_ITEMS.md` with `ROADMAP.md`.
-- **Syncing:** Ensure `task.md` (Agent Memory) matches `ACTION_ITEMS.md` (Project Truth).
+- **Periodic Check:** At the end of every Sprint or major feature completion, cross-reference `.agent/planning/00-roadmap.md` with `.agent/planning/01-action-items.md`.
+- **Syncing:** Ensure `task.md` (Agent Memory) matches `.agent/planning/01-action-items.md` (Project Truth).
 - **Drift Prevention:** If a proposed task is not in the Roadmap, flag it for review before starting.
