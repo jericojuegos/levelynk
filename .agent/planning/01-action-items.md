@@ -231,30 +231,30 @@
 
 #### Phase 1: Enhanced Prompting (Quick Win) — Week 1
 
-##### 1. Theme Context Injection
-- [ ] Create `includes/features/layout-generator/class-theme-context.php`
+##### 1. Theme Context Injection ✅
+- [x] Create `includes/features/layout-generator/class-theme-context.php`
   - Extract colors from `theme.json` (`settings.color.palette`)
   - Extract fonts from `theme.json` (`settings.typography.fontFamilies`)
   - Extract spacing presets (`settings.spacing`)
-- [ ] Update `class-layout-generator-ability.php`
+- [x] Update `class-layout-generator-ability.php`
   - Inject theme context into AI system prompt
   - Format as structured examples: "Use color 'primary' for buttons, 'contrast' for backgrounds"
 
-**Files to modify:**
+**Files:**
+- `includes/features/layout-generator/class-theme-context.php`
 - `includes/features/layout-generator/class-layout-generator-ability.php`
-- Create: `includes/features/layout-generator/class-theme-context.php`
 
-##### 2. Few-Shot Learning with Pattern Examples
-- [ ] Create `includes/features/layout-generator/patterns/` directory
-- [ ] Create example pattern files:
+##### 2. Few-Shot Learning with Pattern Examples ✅
+- [x] Create `includes/features/layout-generator/patterns/` directory
+- [x] Create example pattern files:
   - `hero-pattern.json` - Dark cover with heading, paragraph, button
   - `features-pattern.json` - 3-column layout with icons
   - `pricing-pattern.json` - 2-column pricing table
   - `cta-pattern.json` - Simple call-to-action section
-- [ ] Load patterns into system prompt as examples
-- [ ] Update prompt template with few-shot examples
+- [x] Load patterns into system prompt as examples
+- [x] Update prompt template with few-shot examples
 
-**Files to create:**
+**Files created:**
 - `includes/features/layout-generator/patterns/hero-pattern.json`
 - `includes/features/layout-generator/patterns/features-pattern.json`
 - `includes/features/layout-generator/patterns/pricing-pattern.json`
