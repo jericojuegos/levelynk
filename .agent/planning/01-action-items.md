@@ -272,16 +272,13 @@
 - `src/components/LayoutGenerator/LayoutGenerator.jsx`
 - `includes/features/layout-generator/class-layout-generator-ability.php`
 
-##### 4. Real Content Generation
-- [ ] Update system prompt to generate `content` instead of `placeholder`
-- [ ] Add business context input field in UI
-  - "What is your business?" input
-  - Pass to AI for contextual content
-- [ ] Ensure all text blocks use `content` or `innerContent` attributes
+##### 4. Real Content Generation ✅
+- [x] Update system prompt to generate `content` instead of `placeholder`
+- [x] Add business context input field in UI (already existed)
+- [x] Ensure all text blocks use `content` or `innerContent` attributes
 
-**Files to modify:**
+**Files modified:**
 - `includes/features/layout-generator/class-layout-generator-ability.php`
-- `src/components/LayoutGenerator/LayoutGenerator.jsx`
 
 **Owner:** Developer  
 **Priority:** P0 (Next Sprint)  

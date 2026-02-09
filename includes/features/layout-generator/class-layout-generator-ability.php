@@ -226,11 +226,37 @@ class Levelynk_Layout_Generator_Ability extends Levelynk_Base_Ability {
             $prompt .= "```json\n" . json_encode( $example, JSON_PRETTY_PRINT ) . "\n```\n\n";
         }
 
+        // Real Content Guidelines (NEW)
+        $prompt .= "## ⚠️ CRITICAL: Real Content Requirements\n";
+        $prompt .= "You MUST generate actual, meaningful content. NEVER use placeholders.\n\n";
+        $prompt .= "❌ FORBIDDEN (will be rejected):\n";
+        $prompt .= "- \"Lorem ipsum dolor sit amet\"\n";
+        $prompt .= "- \"Your headline here\"\n";
+        $prompt .= "- \"[Insert text]\"\n";
+        $prompt .= "- \"Placeholder text\"\n";
+        $prompt .= "- Generic descriptions like \"This is a paragraph about your product\"\n\n";
+        $prompt .= "✅ REQUIRED instead:\n";
+        $prompt .= "- Write actual headlines that match the page context\n";
+        $prompt .= "- Write real paragraph text that would work on a live website\n";
+        $prompt .= "- Use specific language tailored to the business context if provided\n";
+        $prompt .= "- For buttons: use actionable text like \"Get Started\", \"Learn More\", \"Contact Us\"\n\n";
+
         // Business Context
         if ( ! empty( $business_context ) ) {
             $prompt .= "## Business Context\n";
-            $prompt .= "The client's business: {$business_context}\n";
-            $prompt .= "Generate content that is relevant and tailored to this business.\n\n";
+            $prompt .= "The client's business: {$business_context}\n\n";
+            $prompt .= "Use this information to generate SPECIFIC, TAILORED content:\n";
+            $prompt .= "- Headlines should reference the specific industry or service\n";
+            $prompt .= "- Paragraphs should speak directly to their target audience\n";
+            $prompt .= "- CTAs should be relevant to their business goals\n";
+            $prompt .= "- Use professional, on-brand language throughout\n\n";
+        } else {
+            $prompt .= "## Content Generation (No Business Context)\n";
+            $prompt .= "Since no specific business was provided, generate professional, generic content that:\n";
+            $prompt .= "- Works for the selected section type ({$context})\n";
+            $prompt .= "- Uses professional, welcoming language\n";
+            $prompt .= "- Avoids overly specific claims or numbers\n";
+            $prompt .= "- Is ready to be customized by the user\n\n";
         }
 
         // Output Requirements
