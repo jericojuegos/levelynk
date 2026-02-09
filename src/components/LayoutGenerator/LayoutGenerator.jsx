@@ -53,6 +53,18 @@ export const LayoutGenerator = () => {
         };
     }, []);
 
+    // Extract theme settings for accurate preview
+    const themeSettings = useSelect((select) => {
+        const settings = select('core/block-editor').getSettings();
+        return {
+            colors: settings.colors || [],
+            gradients: settings.gradients || [],
+            fontSizes: settings.fontSizes || [],
+            // Default WordPress/theme spacing usually comes from global styles context but can also be in settings
+            spacing: settings.spacing || {}
+        };
+    }, []);
+
     const pageTypeOptions = [
         { label: __('Landing Page', 'levelynk'), value: 'landing' },
         { label: __('Hero Section', 'levelynk'), value: 'hero' },
@@ -242,6 +254,7 @@ export const LayoutGenerator = () => {
                         onInsert={handleInsertBlocks}
                         previewHTML={createPreviewHTML(result.blocks || [])}
                         blocks={result.blocks || []}
+                        themeSettings={themeSettings}
                     />
                 </div>
             )}

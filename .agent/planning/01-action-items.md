@@ -286,8 +286,11 @@
 
 ---
 
-#### Phase 2: Live Preview (Deferred)
-- [ ] Preview iframe before inserting blocks
+##### Phase 2: Live Preview <!-- IN PROGRESS -->
+- [x] Preview iframe before inserting blocks
+  - [x] Basic iframe rendering
+  - [x] Device format toggle (Desktop/Tablet/Mobile)
+  - [x] Theme style injection (colors, fonts)
 - [ ] Block structure tree view
 - [ ] Before/After comparison
 

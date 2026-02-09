@@ -79,9 +79,10 @@ export const serializeBlocks = (blocks) => {
  * Create a complete HTML document for iframe preview
  * 
  * @param {Array} blocks - Array of block data objects
+ * @param {Object} themeSettings - Theme settings (colors, fonts, etc.)
  * @returns {string} Complete HTML document
  */
-export const createPreviewHTML = (blocks) => {
+export const createPreviewHTML = (blocks, themeSettings = {}) => {
     const blocksHTML = serializeBlocks(blocks);
 
     return `
@@ -92,7 +93,7 @@ export const createPreviewHTML = (blocks) => {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preview</title>
     <style>
-        ${getPreviewStyles()}
+        ${getPreviewStyles(themeSettings)}
     </style>
 </head>
 <body>
@@ -272,7 +273,20 @@ function serializeGeneric(blockName, attrs, innerBlocks) {
 
 // ===== Preview Styles =====
 
-function getPreviewStyles() {
+function getPreviewStyles(themeSettings = {}) {
+    const { colors = [], fontSizes = [] } = themeSettings;
+
+    // Generate color classes
+    const colorStyles = colors.map(color => `
+        .has-${color.slug}-color { color: ${color.color} !important; }
+        .has-${color.slug}-background-color { background-color: ${color.color} !important; }
+    `).join('\n');
+
+    // Generate font size classes
+    const fontSizeStyles = fontSizes.map(size => `
+        .has-${size.slug}-font-size { font-size: ${size.size} !important; }
+    `).join('\n');
+
     return `
         * {
             box-sizing: border-box;
@@ -323,7 +337,8 @@ function getPreviewStyles() {
         .has-text-align-center { text-align: center; }
         .has-text-align-right { text-align: right; }
 
-        /* Font Sizes */
+        /* Font Sizes (Dynamic + Fallback) */
+        ${fontSizeStyles}
         .has-small-font-size { font-size: 0.875rem; }
         .has-medium-font-size { font-size: 1rem; }
         .has-large-font-size { font-size: 1.25rem; }
@@ -366,6 +381,8 @@ function getPreviewStyles() {
             padding: 2rem;
             color: #ffffff;
             background-color: #000000; /* Match WP Editor default */
+            background-size: cover;
+            background-position: center;
         }
 
         .wp-block-cover__background {
@@ -375,10 +392,6 @@ function getPreviewStyles() {
             right: 0;
             bottom: 0;
             z-index: 1;
-        }
-
-        .wp-block-cover__background.has-background-dim-50 {
-            opacity: 0.5;
         }
 
         .wp-block-cover__inner-container {
@@ -426,24 +439,12 @@ function getPreviewStyles() {
             margin-bottom: 0.5rem;
         }
 
-        /* Theme Colors - Must be last to override component defaults */
+        /* Theme Colors (Dynamic + Fallback) */
+        ${colorStyles}
         .has-primary-color { color: #0073aa !important; }
         .has-primary-background-color { background-color: #0073aa !important; }
         .has-secondary-color { color: #23282d !important; }
         .has-secondary-background-color { background-color: #23282d !important; }
-        .has-accent-color { color: #ffc107 !important; }
-        .has-accent-background-color { background-color: #ffc107 !important; }
-        .has-contrast-color { color: #1a1a1a !important; }
-        .has-contrast-background-color { background-color: #1a1a1a !important; }
-        .has-base-color { color: #ffffff !important; }
-        .has-base-background-color { background-color: #ffffff !important; }
-        .has-light-gray-color { color: #f5f5f5 !important; }
-        .has-light-gray-background-color { background-color: #f5f5f5 !important; }
-        .has-dark-gray-color { color: #333333 !important; }
-        .has-dark-gray-background-color { background-color: #333333 !important; }
-        .has-black-color { color: #000000 !important; }
-        .has-black-background-color { background-color: #000000 !important; }
-        .has-white-color { color: #ffffff !important; }
-        .has-white-background-color { background-color: #ffffff !important; }
+        /* Add other fallbacks if needed */
     `;
 }
